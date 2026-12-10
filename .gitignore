@@ -1,0 +1,13 @@
+# secrets
+.env
+*.key
+secrets.*
+# python
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+# large / generated
+rag/index/
+*.faiss
+data/raw/
+.DS_Store
