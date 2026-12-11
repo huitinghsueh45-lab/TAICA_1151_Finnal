@@ -1,7 +1,8 @@
 name: daily-update
 on:
-  schedule:
-    - cron: '0 14 * * 1-5'   # UTC 14:00 = 台灣時間 22:00，週一到週五
+  # 依 SPEC.md P4 規範：排程維持註解，待使用者確認新權重上線正常後再開啟
+  # schedule:
+  #   - cron: '0 14 * * 1-5'   # UTC 14:00 = 台灣時間 22:00，週一到週五
   workflow_dispatch:          # 可在 Actions 頁面手動執行
 permissions:
   contents: write

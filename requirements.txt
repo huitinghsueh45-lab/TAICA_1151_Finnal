@@ -1,0 +1,6 @@
+# tw-invest-assistant 模組一（P1-P4）與每日更新套件需求
+# 跨設備切換（HT Office PC <-> HT 筆電）請執行：pip install -r requirements.txt
+requests>=2.31.0
+numpy>=1.26.0
+pandas>=2.1.0
+scikit-learn>=1.4.0

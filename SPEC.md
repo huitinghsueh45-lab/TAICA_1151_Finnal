@@ -42,6 +42,7 @@
 - 時間序列切分：前約 4 年訓練、後約 1 年驗證，**中間留 10 個交易日空白**防止標籤洩漏。不得隨機切分。
 - 標準化參數只用訓練集計算。
 - λ 候選：0.00005、0.0001、0.0002、0.0005、0.001、0.005；依驗證 log-loss 選最佳。
+  - λ 候選 = sklearn `C` 候選（`C` 為正則化強度倒數，`C` 越小懲罰越強），`solver`（`lbfgs`）、`max_iter` 與 `class_weight`（`None`）設定沿用 W5（`scikit-learn 1.9+` 已內建 multinomial，不再接受 `multi_class` 參數）。
 - **驗收**：輸出 `data/model_weights.json`（權重、偏差、標準化參數、λ、特徵順序、訓練期間）與 `data/train_report.json`。
 
 ### P4 驗證報告與網頁更新

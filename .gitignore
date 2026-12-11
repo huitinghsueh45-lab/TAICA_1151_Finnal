@@ -11,3 +11,5 @@ rag/index/
 *.faiss
 data/raw/
 .DS_Store
+# local handoff / transcripts (Google Drive sync only, not for public GitHub)
+製作檔/

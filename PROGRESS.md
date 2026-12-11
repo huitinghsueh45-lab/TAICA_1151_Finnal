@@ -1,0 +1,76 @@
+# PROGRESS.md｜跨工作區／跨設備交接摘要
+
+> 最後更新：2026-12-11（台灣時間）｜最近執行設備：**1、HT Office PC**｜可切換設備：1、HT Office PC／2、HT 筆電
+
+---
+
+## 1. 核心目標
+
+以 W5「台股盤後快訊」為基礎，於 `TAICA_1151_Finnal` 完成期末專案 `tw-invest-assistant`，整合三大模組（台灣 50 五年資料重訓 Softmax 預測、2026 Q3 法說會附頁碼 RAG、ETF 試算白名單 Agent）與靜態保底展示（截止：2026-12-21 23:59）。全程遵守 `SPEC.md`：不改前期作業、金鑰不進程式碼、誠實揭露、僅供課程作業非投資建議。
+
+---
+
+## 2. 已確立的技術架構／定案參數
+
+| 面向 | 定案規格／參數 |
+|---|---|
+| 專案根目錄（相對定位） | `TAICA_1151_Finnal/`（以 `__file__` 相對解析，禁止絕對路徑） |
+| 雙設備環境 | HT Office PC（Python 3.11.9：`numpy 2.4.6`、`pandas 3.1.2`、`scikit-learn 1.9.1`、`requests 2.33.0`）／HT 筆電（`pip install -r requirements.txt`） |
+| 股票池來源 | `real_data.json`（與 W5 一致，台灣 50 候選 50 檔，禁止硬編碼） |
+| FinMind 資料集（3 組） | `TaiwanStockPrice`、`TaiwanStockInstitutionalInvestorsBuySell`、`TaiwanStockMarginPurchaseShortSale` |
+| FinMind 驗證與節流 | 環境變數 `FINMIND_TOKEN` + HTTP `Authorization: Bearer`；滾動上限 `<= 500 次/小時`、間隔 `1.0s`；遇 4xx/403 立即停止不重試 |
+| 抓取日期區間 | 近 5 年＋65 日曆天暖機（實抓：`2021-10-07` ～ `2026-12-10`） |
+| 特徵定義（20 × 8 = 160 維） | `FEATS = ("nc", "amp", "vr", "s5", "s20", "fo", "tr", "mg")`，`WIN = 20`，`FIRST_VALID_T = 39` |
+| 缺值規則（沿用 W5） | 移除 `Trading_Volume <= 0`（停牌日）與價量 NaN／`close <= 0`；法人與融資缺漏補 `0.0`；160 維皆須 `np.isfinite` |
+| 標籤規則（沿用 W5） | 未來 `HORIZON = 5` 交易日收盤價 `(C_{t+k} - C_t) / C_t`：`> +0.03` → `0 (up)`、`< -0.03` → `2 (down)`、其餘 → `1 (flat)`；收盤價定義下無同日雙觸及；5 日內跨日雙觸及採先觸及優先 |
+| P3 切分與超參數（已定案並完成） | 以基準日切分：訓練 958 日（`2021-12-02`～`2025-11-13`，47,867 筆）／空白 10 日（`2025-11-14`～`2025-11-27`，500 筆）／驗證 245 日（`2025-11-28`～`2026-12-03`，12,249 筆）；標準化僅用訓練集；`LogisticRegression(solver="lbfgs", max_iter=1000, class_weight=None)`；`C ∈ {0.00005, 0.0001, 0.0002, 0.0005, 0.001, 0.005}` 最佳 **`C = 0.00005`**（W5 稱 λ，C 越小懲罰越強） |
+| 隨機種子 | `seed = 42` |
+| W5 舊基準（僅供比較） | `λ = 0.0002`、驗證準確率 `49.1%`（多數類 `44.5%`）、log-loss `0.948`（基準 `1.083`） |
+| 模組二 RAG 定案 | PDF 置於 `rag/pdfs/`（必做 `2330`、`2454`、`3231`；加分 `6669`）、chunk 1000 / overlap 200、FAISS、`aisuite[groq]`（Colab Secret `Groq`） |
+| 模組三 Agent 定案 | `openai/gpt-oss-20b`（`reasoning_effort=low`、max 2048）、JSON 白名單驗證（禁止 `eval`/`exec`）、8 檔 ETF（基準日 `2026/10/27`） |
+| 不做的事 | 不改 W5/W7/W8 原檔、不做 50 檔 RAG、不用 FastAPI/Streamlit、不提供買賣建議 |
+
+---
+
+## 3. 目前的進度與產出
+
+### 任務狀態總覽
+
+| 模組 | 任務 | 狀態 | 關鍵產出／數據 |
+|---|---|---|---|
+| 模組一 | **P1 資料抓取** | 已完成並實機驗收 | `pipeline/fetch_finmind.py`、`docs/p1_fetch_summary.md`、`data/raw/` 150/150 CSV（缺漏率 0.00%、Price 中位數 1,257 日、重跑 0 請求） |
+| 模組一 | **P2 特徵與標籤** | 已完成並驗收 | `pipeline/train_softmax.py`（前半）、`requirements.txt`、`docs/p2_feature_label_audit.md`（60,616 筆樣本；up 31.60% / flat 40.97% / down 27.43%；W5 50 檔比對最大誤差 `5.000e-07`；移除停牌零成交 6 列） |
+| 模組一 | **P3 切分與訓練** | 已完成並通過自動核對 | `pipeline/train_softmax.py`（後半）、`data/model_weights.json`、`data/train_report.json`、`docs/p3_train_report.md`（最佳 `C=5e-05`；val_acc `47.66%` vs 基準 `40.88%`；val_ll `0.9382` vs 訓練先驗 `1.1691`；0 洩漏；NumPy vs sklearn 誤差 `0.000e+00`） |
+| 模組一 | **P4 驗證報告與網頁更新** | 已完成並通過驗收（模組一全數完工） | `index.html`、`real_data.json`、`.github/workflows/daily.yml`（排程維持註解）、`pipeline/update_web_model.py`、`pipeline/verify_browser_softmax.py`（JS vs Python 最大誤差 `3.331e-16`；`update_daily.py` 離線全流程通過；瀏覽器實測零錯誤） |
+| 模組二 | **R1–R3 法說會 RAG** | 待執行（下一個任務：R1） | PDF 已放入 `rag/pdfs/`（進 R1 前先依規劃整頓檔名：`TSMC_...pdf` 改 `2330_...pdf`、移出 2454 邀請函、補齊 3231 簡報、6669 改名） |
+| 模組三 | **A1–A3 ETF Agent** | 未開始 | `agent/etf_data.json`、`agent/tools.py`、`agent/agent.py` |
+| 整合 | **I1–I2 網頁整合與靜態保底** | 未開始 | `index.html`、`static_demo/` |
+
+### 已完成關鍵檔案路徑
+
+- `pipeline/fetch_finmind.py`：P1 抓取腳本（支援斷點續抓、500/hr 節流、4xx/403 立即中止、自動產出 Markdown 摘要）。
+- `pipeline/train_softmax.py`：P2＋P3 完整管線（`--stage p2|p3|all`，含時間序列切分、標準化、6 組 C 搜尋與輸出）。
+- `data/model_weights.json`：P3 最佳模型權重（`C=5e-05`、`classes=["up","flat","down"]`、`mean`/`std`/`coef`/`intercept` 與訓練期間）。
+- `data/train_report.json` / `docs/p3_train_report.md`：P3 完整驗證報告、混淆矩陣、P(上漲) 門檻表與 W5 並列比較。
+- `requirements.txt`：模組一跨設備套件清單。
+- `docs/p1_fetch_summary.md`：P1 50 檔實抓結果摘要表。
+- `docs/p2_feature_label_audit.md`：P2 缺值統計、三類別比例、W5 核對與隨機 5 筆樣本手算過程。
+- `pipeline/update_web_model.py`：P4 權重同步腳本（將 P3 權重與驗證報告寫入 `real_data.json` 與 `index.html` 內嵌快照）。
+- `pipeline/verify_browser_softmax.py`：P4 綜合驗收腳本（Node/V8 執行 `index.html` `inf(x)` 比對 Python `< 1e-6`、`update_daily.py` 離線全流程驗證、`daily.yml` 排程註解檢查）。
+- `index.html`、`real_data.json`：已更新 5 年重訓權重（`C=5e-05`、`asof=2026-12-10`）、混淆矩陣、`P(上漲)` 門檻表、W5 並列比較表與誠實限制說明。
+- `.github/workflows/daily.yml`：`schedule` 排程已維持註解，保留 `workflow_dispatch`。
+
+---
+
+## 4. 下一個 Session 要立即解決的任務
+
+1. **模組一收尾確認（選做）**：
+   - 若要額外對 FinMind 線上跑一次 `update_daily.py`，設好 `$env:FINMIND_TOKEN` 後執行 `python update_daily.py`；
+   - 補齊 `ai_log/predict/` 之「我的理解」並 commit 模組一（P2–P4）。
+2. **進入模組二任務 R1（法說會 RAG 建索引 `rag/build_index.py`）**：
+   - 先整理 `rag/pdfs/` 檔名（依 `SPEC.md` 2.1 與 Claude 建議：`TSMC_Earnings Conference Transcript.pdf` 改名 `2330_...pdf`、移出 `2454_Earnings call invitation.pdf`、確認 3231／6669 檔案）。
+   - 實作 `rag/build_index.py`：PDF 解析（含掃描型無文字層警告）→ 檔名自動擷取 metadata（非 4 位數字開頭即中止報錯）→ 切塊（1000 / 200）→ EmbeddingGemma → FAISS 存 `rag/index/` 並可打包 zip → 輸出每份文件頁數與切塊數統計表。
+3. **跨設備提醒（若下個 Session 換到 HT 筆電）**：
+   - 確認 Google 雲端硬碟亮綠勾、執行 `pip install -r requirements.txt` 後開新對話讀 `AGENTS.md`、`PROGRESS.md`、`log.md`。
+
+*僅供課程作業，非投資建議。*

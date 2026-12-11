@@ -1,0 +1,300 @@
+{
+  "generated_at": "2026-12-11 10:52（台灣時間）",
+  "classes": [
+    "up",
+    "flat",
+    "down"
+  ],
+  "feature_order": [
+    "nc",
+    "amp",
+    "vr",
+    "s5",
+    "s20",
+    "fo",
+    "tr",
+    "mg"
+  ],
+  "window": 20,
+  "horizon": 5,
+  "threshold": 0.03,
+  "sklearn_params": {
+    "model": "LogisticRegression",
+    "solver": "lbfgs",
+    "max_iter": 1000,
+    "class_weight": null,
+    "multinomial": "built-in default (sklearn 1.9+)",
+    "sklearn_version": "1.9.1"
+  },
+  "split": {
+    "total_samples": 60616,
+    "total_trading_days": 1213,
+    "split_unit": "trading_date（同一交易日 50 檔同屬一區段）",
+    "max_train_label_date": "2025-11-20",
+    "leakage_free": true,
+    "train": {
+      "start_date": "2021-12-02",
+      "end_date": "2025-11-13",
+      "trading_days": 958,
+      "samples": 47867,
+      "class_distribution": {
+        "up": {
+          "class_id": 0,
+          "count": 13958,
+          "ratio": 0.29159964067102595
+        },
+        "flat": {
+          "class_id": 1,
+          "count": 21628,
+          "ratio": 0.45183529362608893
+        },
+        "down": {
+          "class_id": 2,
+          "count": 12281,
+          "ratio": 0.25656506570288506
+        }
+      }
+    },
+    "gap": {
+      "start_date": "2025-11-14",
+      "end_date": "2025-11-27",
+      "trading_days": 10,
+      "samples": 500,
+      "class_distribution": {
+        "up": {
+          "class_id": 0,
+          "count": 191,
+          "ratio": 0.382
+        },
+        "flat": {
+          "class_id": 1,
+          "count": 198,
+          "ratio": 0.396
+        },
+        "down": {
+          "class_id": 2,
+          "count": 111,
+          "ratio": 0.222
+        }
+      }
+    },
+    "val": {
+      "start_date": "2025-11-28",
+      "end_date": "2026-12-03",
+      "trading_days": 245,
+      "samples": 12249,
+      "class_distribution": {
+        "up": {
+          "class_id": 0,
+          "count": 5008,
+          "ratio": 0.4088497020164911
+        },
+        "flat": {
+          "class_id": 1,
+          "count": 3007,
+          "ratio": 0.24548942770838436
+        },
+        "down": {
+          "class_id": 2,
+          "count": 4234,
+          "ratio": 0.3456608702751245
+        }
+      }
+    }
+  },
+  "c_search": [
+    {
+      "C": 5e-05,
+      "train_logloss": 0.9417891339856272,
+      "val_logloss": 0.9382324518423876,
+      "train_acc": 0.5440491361480769,
+      "val_acc": 0.4766103355375949,
+      "n_iter": 19,
+      "converged": true,
+      "coef_l2_norm": 0.285215707727221,
+      "selected": true
+    },
+    {
+      "C": 0.0001,
+      "train_logloss": 0.9376479457636815,
+      "val_logloss": 0.9384582058935428,
+      "train_acc": 0.5462218229678066,
+      "val_acc": 0.4777532859825292,
+      "n_iter": 18,
+      "converged": true,
+      "coef_l2_norm": 0.3299746134892327,
+      "selected": false
+    },
+    {
+      "C": 0.0002,
+      "train_logloss": 0.9355142528421407,
+      "val_logloss": 0.940257002092144,
+      "train_acc": 0.54724549271941,
+      "val_acc": 0.4775900073475386,
+      "n_iter": 20,
+      "converged": true,
+      "coef_l2_norm": 0.3704036748142333,
+      "selected": false
+    },
+    {
+      "C": 0.0005,
+      "train_logloss": 0.9341602953648273,
+      "val_logloss": 0.9428524157452146,
+      "train_acc": 0.5481855975933315,
+      "val_acc": 0.4764470569026043,
+      "n_iter": 27,
+      "converged": true,
+      "coef_l2_norm": 0.4205020384065516,
+      "selected": false
+    },
+    {
+      "C": 0.001,
+      "train_logloss": 0.933689823643783,
+      "val_logloss": 0.9443792940228177,
+      "train_acc": 0.5486243132011616,
+      "val_acc": 0.4777532859825292,
+      "n_iter": 33,
+      "converged": true,
+      "coef_l2_norm": 0.4561482677528415,
+      "selected": false
+    },
+    {
+      "C": 0.005,
+      "train_logloss": 0.9332139303280051,
+      "val_logloss": 0.9467071538251741,
+      "train_acc": 0.5497315478304469,
+      "val_acc": 0.4765286962200996,
+      "n_iter": 61,
+      "converged": true,
+      "coef_l2_norm": 0.5530664298021314,
+      "selected": false
+    }
+  ],
+  "best_model": {
+    "C": 5e-05,
+    "val_acc": 0.4766103355375949,
+    "val_majority_class": "up",
+    "val_majority_baseline": 0.4088497020164911,
+    "train_majority_class": "flat",
+    "train_majority_on_val_acc": 0.24548942770838436,
+    "val_logloss": 0.9382324518423876,
+    "logloss_base_train_prior": 1.169109272641779,
+    "logloss_base_uniform": 1.0986122886681098,
+    "confusion_matrix": [
+      [
+        3095,
+        1353,
+        560
+      ],
+      [
+        641,
+        2228,
+        138
+      ],
+      [
+        2930,
+        789,
+        515
+      ]
+    ],
+    "confusion_matrix_labels": [
+      "up",
+      "flat",
+      "down"
+    ],
+    "thresholds": [
+      {
+        "th": 0.4,
+        "n": 6580,
+        "hit": 0.48115501519756837,
+        "base": 0.4088497020164911,
+        "insufficient_samples": false,
+        "note": ""
+      },
+      {
+        "th": 0.5,
+        "n": 3462,
+        "hit": 0.4884459849797805,
+        "base": 0.4088497020164911,
+        "insufficient_samples": false,
+        "note": ""
+      },
+      {
+        "th": 0.6,
+        "n": 600,
+        "hit": 0.5066666666666667,
+        "base": 0.4088497020164911,
+        "insufficient_samples": false,
+        "note": ""
+      },
+      {
+        "th": 0.7,
+        "n": 54,
+        "hit": 0.4074074074074074,
+        "base": 0.4088497020164911,
+        "insufficient_samples": false,
+        "note": ""
+      }
+    ]
+  },
+  "verification": {
+    "numpy_vs_sklearn_max_abs_diff": 0.0,
+    "passed": true,
+    "standardizer_zero_std_cols": [
+      0
+    ]
+  },
+  "w5_comparison": {
+    "C": 0.0002,
+    "classes": [
+      "up",
+      "flat",
+      "down"
+    ],
+    "samples": 13490,
+    "train": 10240,
+    "val": 3000,
+    "start": "2025-07-03",
+    "end": "2026-10-16",
+    "val_period_note": "W5 驗證期為 2025-07-03 ～ 2026-10-16 尾端最後 3,000 筆（約 3 個月）",
+    "acc": 0.491,
+    "acc_base": 0.445,
+    "logloss": 0.9477331034384069,
+    "logloss_base": 1.083,
+    "thresholds": [
+      {
+        "th": 0.4,
+        "n": 2114,
+        "hit": 0.4791863765373699,
+        "base": 0.445
+      },
+      {
+        "th": 0.5,
+        "n": 1153,
+        "hit": 0.546400693842151,
+        "base": 0.445
+      },
+      {
+        "th": 0.6,
+        "n": 240,
+        "hit": 0.5875,
+        "base": 0.445
+      },
+      {
+        "th": 0.7,
+        "n": 18,
+        "hit": 0.6666666666666666,
+        "base": 0.445
+      }
+    ]
+  },
+  "limitations": [
+    "模型驗證準確率僅略高於多數類基準（或與基準接近），屬線性 Softmax 基準模型，不具穩定超額預測能力。",
+    "正則化參數 C 係依驗證期 log-loss 挑選，該驗證成績略偏樂觀（尚未另切獨立測試集）。",
+    "驗證期僅約 1 年（245 個交易日），且單一市場多空階段可能與訓練期 4 年的類別結構不同。",
+    "股票池採用目前台灣 50 候選成分股回溯 5 年，存在倖存者偏差。",
+    "標籤採未來 5 日收盤價先觸及 ±3% 規則，其中約 4.05% 樣本在 5 日內發生跨日雙觸及（先觸及優先），標籤定義會影響約 4% 樣本歸類。",
+    "本結果僅供課程作業，非投資建議。"
+  ],
+  "disclaimer": "僅供課程作業，非投資建議。"
+}
