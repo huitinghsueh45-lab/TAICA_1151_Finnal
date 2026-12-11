@@ -7,7 +7,7 @@
 ## 0. 全域規則（每個任務都必須遵守）
 
 1. **不得改動前期作業**：不得對 W5 repo（tw-stock-report）、W7／W8 原 Colab 做任何寫入。只在本 repo 與 `FINAL_` 開頭的 Colab 複本工作。
-2. **金鑰不進程式碼**：FinMind token、Groq API key 只能從環境變數／Colab Secrets／GitHub Secrets 讀取。程式碼、網頁、log 內不得出現金鑰。
+2. **金鑰不進程式碼**：FinMind token、Groq API key 只能從環境變數／Colab Secrets／GitHub Secrets 讀取。Colab 中 Groq 金鑰的 Secret 名稱為 `Groq`，讀取方式：`os.environ["GROQ_API_KEY"] = userdata.get('Groq')`（aisuite 讀的是環境變數 GROQ_API_KEY，需自行對應）。程式碼、網頁、log 內不得出現金鑰。
 3. **AI 使用紀錄**：每完成一個任務，在結尾輸出「紀錄提醒」，列出：本次 Prompt 摘要、應截圖的畫面、需要使用者自己寫「我的理解」的重點。使用者填寫 `ai_log/<模組>/記錄模板.md`；AI 不得代寫「我的理解」。
 4. **不預測、不建議買賣**：所有輸出文字用詞維持 W4 白名單風格，並附「僅供課程作業，非投資建議」。
 5. **誠實揭露**：結果不如預期時照實輸出，不得為了好看而調參、挑樣本、改標籤。
@@ -59,10 +59,10 @@
 ## 2. 模組二：法說會 RAG（任務 R1–R3）
 
 ### 2.1 資料
-- 放在 `rag/pdfs/`，檔名 `{代號}_2026Q3_{類型}.pdf`（類型：report／transcript／slides）。
+- 放在 `rag/pdfs/`，檔名格式 `{代號}_{文件類型}.pdf`，例如 `2330_Financial Statements.pdf`。檔名可含空白。代號為第一個底線之前的部分，其餘為文件類型。
 - 必做：2330、2454、3231。加分（資料就緒才加）：6669（簡報僅約 6 頁財報表格，預期可答範圍小）。
 - 聯發科資料為英文，其餘以中文或中英混合為主。
-- metadata：`company`（代號）、`doc_type`、`page`、`source_file`。**由檔名自動產生，不得手動標記。**
+- metadata：`company`（代號）、`doc_type`（第一個底線之後、去掉 .pdf 的部分）、`page`、`source_file`。**由檔名自動產生，不得手動標記。** 若同一份檔名無法判斷代號（不是 4 位數字開頭），程式須中止並報錯。
 
 ### R1 建索引 `rag/build_index.py`
 - PDF → 切塊（chunk_size 1000、overlap 200）→ EmbeddingGemma → FAISS → 存 `rag/index/` 並可打包 zip。
@@ -131,7 +131,7 @@
 | 順序 | 任務 | 前置條件（使用者） |
 |---|---|---|
 | 1 | P1 → P2 → P3 → P4 | 設好 FINMIND_TOKEN |
-| 2 | R1 → R2 → R3 | 三份 PDF 已放入 rag/pdfs，設好 GROQ_API_KEY |
+| 2 | R1 → R2 → R3 | 三份 PDF 已放入 rag/pdfs，設好 Colab Secret「Groq」 |
 | 3 | A1 → A2 → A3 | 同上 |
 | 4 | I1 → I2 | 前三項完成 |
 

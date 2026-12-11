@@ -12,7 +12,7 @@
 新增 5 年重訓、RAG 換成法說會資料、三模組整合（W3、W4、W5、W7、W8 五項整合）。
 
 ## 金鑰
-FinMind token、Groq API key 不進程式碼。GitHub Actions 用 Secrets，Colab 用 Secrets。
+FinMind token、Groq API key 不進程式碼。GitHub Actions 用 Secrets，Colab 用 Secrets（Groq 金鑰的 Secret 名稱為 `Groq`）。
 
 ## 限制
 本專案僅為課程作業，不構成任何投資建議。
