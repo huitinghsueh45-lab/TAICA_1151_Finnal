@@ -1,6 +1,6 @@
 # PROGRESS.md｜跨工作區／跨設備交接摘要
 
-> 最後更新：2026-12-11（台灣時間）｜最近執行設備：**1、HT Office PC**｜可切換設備：1、HT Office PC／2、HT 筆電
+> 最後更新：2026-12-14（台灣時間）｜最近執行設備：**1、HT Office PC**｜可切換設備：1、HT Office PC／2、HT 筆電
 
 ---
 
@@ -42,7 +42,9 @@
 | 模組一 | **P2 特徵與標籤** | 已完成並驗收 | `pipeline/train_softmax.py`（前半）、`requirements.txt`、`docs/p2_feature_label_audit.md`（60,616 筆樣本；up 31.60% / flat 40.97% / down 27.43%；W5 50 檔比對最大誤差 `5.000e-07`；移除停牌零成交 6 列） |
 | 模組一 | **P3 切分與訓練** | 已完成並通過自動核對 | `pipeline/train_softmax.py`（後半）、`data/model_weights.json`、`data/train_report.json`、`docs/p3_train_report.md`（最佳 `C=5e-05`；val_acc `47.66%` vs 基準 `40.88%`；val_ll `0.9382` vs 訓練先驗 `1.1691`；0 洩漏；NumPy vs sklearn 誤差 `0.000e+00`） |
 | 模組一 | **P4 驗證報告與網頁更新** | 已完成並通過驗收（模組一全數完工） | `index.html`、`real_data.json`、`.github/workflows/daily.yml`（排程維持註解）、`pipeline/update_web_model.py`、`pipeline/verify_browser_softmax.py`（JS vs Python 最大誤差 `3.331e-16`；`update_daily.py` 離線全流程通過；瀏覽器實測零錯誤） |
-| 模組二 | **R1–R3 法說會 RAG** | 待執行（下一個任務：R1） | PDF 已放入 `rag/pdfs/`（進 R1 前先依規劃整頓檔名：`TSMC_...pdf` 改 `2330_...pdf`、移出 2454 邀請函、補齊 3231 簡報、6669 改名） |
+| 模組二 | **R1 建索引** | 已完成並通過實機驗收 | `rag/pdfs/` 14 份合規 PDF（168 頁、460 切塊、0 掃描警告）、`rag/build_index.py`、`requirements-rag.txt`、`docs/sources.md`、`docs/r1_index_report.md`、`rag/index/`（`google/embeddinggemma-300m`、`dim=768`、`faiss.index` + `chunks.jsonl` + `index_meta.json` + `rag_index.zip` 1.42 MB；中英跨語言初測 4 家皆命中 Top-2） |
+| 模組二 | **R2 法說會問答** | 待執行（下一個任務） | `rag/qa.py`（載入標籤一致檢查、公司過濾 4 段／跨公司每家 2 段、固定出處格式與「文件中沒提到」、`aisuite[groq]` + Secret `Groq` + 429 重試 3 次） |
+| 模組二 | **R3 驗收題組** | 未開始 | `rag/eval_questions.md` |
 | 模組三 | **A1–A3 ETF Agent** | 未開始 | `agent/etf_data.json`、`agent/tools.py`、`agent/agent.py` |
 | 整合 | **I1–I2 網頁整合與靜態保底** | 未開始 | `index.html`、`static_demo/` |
 
@@ -58,19 +60,21 @@
 - `pipeline/update_web_model.py`：P4 權重同步腳本（將 P3 權重與驗證報告寫入 `real_data.json` 與 `index.html` 內嵌快照）。
 - `pipeline/verify_browser_softmax.py`：P4 綜合驗收腳本（Node/V8 執行 `index.html` `inf(x)` 比對 Python `< 1e-6`、`update_daily.py` 離線全流程驗證、`daily.yml` 排程註解檢查）。
 - `index.html`、`real_data.json`：已更新 5 年重訓權重（`C=5e-05`、`asof=2026-12-10`）、混淆矩陣、`P(上漲)` 門檻表、W5 並列比較表與誠實限制說明。
-- `.github/workflows/daily.yml`：`schedule` 排程已維持註解，保留 `workflow_dispatch`。
+- `rag/build_index.py`、`requirements-rag.txt`：R1 法說會建索引腳本（4 位數檔名強制檢核、掃描型 PDF 警告、1000/200 切塊、EmbeddingGemma + FAISS + zip 打包）。
+- `docs/sources.md`、`docs/r1_index_report.md`：14 份法說會 PDF 來源與頁數／切塊統計表（2330: 5 份 139 塊、2454: 4 份 105 塊、3231: 3 份 13 塊、6669: 2 份 203 塊）。
 
 ---
 
 ## 4. 下一個 Session 要立即解決的任務
 
-1. **模組一收尾確認（選做）**：
-   - 若要額外對 FinMind 線上跑一次 `update_daily.py`，設好 `$env:FINMIND_TOKEN` 後執行 `python update_daily.py`；
-   - 補齊 `ai_log/predict/` 之「我的理解」並 commit 模組一（P2–P4）。
-2. **進入模組二任務 R1（法說會 RAG 建索引 `rag/build_index.py`）**：
-   - 先整理 `rag/pdfs/` 檔名（依 `SPEC.md` 2.1 與 Claude 建議：`TSMC_Earnings Conference Transcript.pdf` 改名 `2330_...pdf`、移出 `2454_Earnings call invitation.pdf`、確認 3231／6669 檔案）。
-   - 實作 `rag/build_index.py`：PDF 解析（含掃描型無文字層警告）→ 檔名自動擷取 metadata（非 4 位數字開頭即中止報錯）→ 切塊（1000 / 200）→ EmbeddingGemma → FAISS 存 `rag/index/` 並可打包 zip → 輸出每份文件頁數與切塊數統計表。
+1. **進入模組二任務 R2（法說會問答 `rag/qa.py`，供 Gradio 使用）**：
+   - 載入 `rag/index/` 後自動驗證每筆 chunk 的 `company` 標籤與 `source_file` 檔名前綴一致（不一致即中止，防 W7 標籤放反）。
+   - 檢索策略：問題含公司名或代號 → 只檢索該公司取 4 段；未提及 → 每家公司各取 2 段。
+   - 回答必附出處 `（出處：公司，檔名，PDF 第 N 頁）`；資料不足固定答「文件中沒提到」，不得以模型自身知識補答。
+   - LLM 使用 Groq via `aisuite[groq]`（不裝 `[all]`；Colab Secret 名稱 `Groq` 對應 `GROQ_API_KEY`），429 重試最多 3 次且間隔遞增。
+   - 並附「僅供課程作業，非投資建議」。
+2. **後續 R3（`rag/eval_questions.md`）**：設計必做題組（含中文問 2454 英文、跨公司比較、無答案題）並人工抽核 ≥ 5 題頁碼出處。
 3. **跨設備提醒（若下個 Session 換到 HT 筆電）**：
-   - 確認 Google 雲端硬碟亮綠勾、執行 `pip install -r requirements.txt` 後開新對話讀 `AGENTS.md`、`PROGRESS.md`、`log.md`。
+   - 確認 Google 雲端硬碟亮綠勾（`rag/index/` 與 `rag_index.zip` 已自動同步）、依需求執行 `pip install -r requirements.txt` / `requirements-rag.txt` 後開新對話讀 `AGENTS.md`、`PROGRESS.md`、`log.md`。
 
 *僅供課程作業，非投資建議。*

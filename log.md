@@ -4,6 +4,26 @@
 
 ---
 
+## 2026-12-14｜Session 2（設備：1、HT Office PC）
+
+### 完成項目
+1. **任務 R1（本機正式建置 EmbeddingGemma + FAISS 索引與驗收）**
+   - 環境安裝：本機完成安裝 `requirements-rag.txt`（`sentence-transformers 6.3.0`、`faiss-cpu 1.16.1`、`torch 2.15.0`、`transformers 5.27.1`），使用者於 Hugging Face 同意 `google/embeddinggemma-300m` 授權並登入。
+   - 建置產出（`rag/index/` 已列 `.gitignore`，靠 Google Drive 同步）：
+     - `rag/index/faiss.index`（1.41 MB，`IndexFlatIP`，`dim=768`，`ntotal=460`）
+     - `rag/index/chunks.jsonl`（475 KB，460 筆切塊）
+     - `rag/index/index_meta.json`（5.4 KB）
+     - `rag/index/rag_index.zip`（1.42 MB，含上述 3 檔）
+   - 更新：`docs/r1_index_report.md`、`PROGRESS.md`、`log.md`。
+   - 驗收結果：
+     - 完整性檢查全數通過：14/14 份 PDF 皆有索引、460 筆切塊之 `company` 與 `source_file` 前綴 100% 一致、L2 範數 1.000000、`rag_index.zip` 內容齊全。
+     - 中英跨語言檢索初測通過：4 家公司（含中文查 2330／2454 英文文件）皆於 Top-2 命中核心財報／法說會頁碼；另觀察到 3231 MOPS PDF 含少數康熙部首字元（如 `⼈`、`⾦`），後續 R2/R3 可留意。
+
+### 下一階段待辦
+- 進入模組二任務 **R2（`rag/qa.py`）**。
+
+---
+
 ## 2026-12-11｜Session 1（設備：1、HT Office PC）
 
 ### 完成項目
@@ -40,11 +60,11 @@
      - `verify_browser_softmax.py` 通過：Node/V8 執行 `index.html` 原生 `inf(x)` 比對 Python（50 檔）同權重最大誤差 `3.331e-16`、對完整精度 `model_weights.json` 最大誤差 `6.775e-08`（皆遠小於 `1e-6`）；網頁 1 位小數最大差異 `0.0` 百分點。
      - 未改動之 `update_daily.py` 以 `data/raw/*.csv` 離線全流程跑通 50 檔，與 `real_data.json` 完全一致（線上實跑待使用者設 `FINMIND_TOKEN` 確認）。
      - 內建瀏覽器實測 `http://127.0.0.1:8765/index.html`：零 Console／JS 錯誤，報告表格、門檻滑桿與個股明細 SVG 圖表皆正常運作。
-
-### 尚未提交（untracked / modified）檔案快照
-- 修改：`.gitignore`、`SPEC.md`、`index.html`、`real_data.json`、`.github/workflows/daily.yml`
-- 新增：`AGENTS.md`、`PROGRESS.md`、`log.md`、`requirements.txt`、`pipeline/train_softmax.py`、`pipeline/update_web_model.py`、`pipeline/verify_browser_softmax.py`、`docs/p2_feature_label_audit.md`、`docs/p3_train_report.md`、`data/model_weights.json`、`data/train_report.json`
-- 其他：`ai_log/predict/screenshots/`（3 張 P1 截圖）、`rag/pdfs/`（R1 前待整頓檔名與檔案）
+6. **任務 R1（`rag/pdfs/` 整理與 `rag/build_index.py` 建索引腳本）**
+   - 檔名整理：`2330_Earnings Conference Transcript.pdf` 已就位；`2454_Earnings call invitation.pdf` 移至 `製作檔/unused_pdfs/`；`6669_CHN_20261106.pdf` 改為 `6669_Q3財務摘要簡報.pdf`、`6669_Financial.pdf` 改為 `6669_Financial Statements.pdf`。
+   - 新增：`rag/build_index.py`、`requirements-rag.txt`、`docs/r1_index_report.md`；更新：`docs/sources.md`。
+   - 實測結果（`--inspect-only`＋3/3 單元測試通過）：14 份合規 PDF、168 頁、460 切塊（`chunk_size=1000`, `overlap=200`）、0 件掃描型警告；無效檔名中止與模擬空白掃描 PDF 警告皆通過測試。
+   - 誠實揭露：本機尚無 `sentence-transformers`／`faiss-cpu`／`HF_TOKEN`，FAISS 實際向量建置待使用者於本機安裝或 Colab GPU 執行 `python rag/build_index.py`。
 
 ### 下一階段待辦
-- 整理 `rag/pdfs/` 檔名後，進入模組二任務 **R1（法說會 RAG 建索引 `rag/build_index.py`）**。
+- 完成 R1 正式執行 `python rag/build_index.py` 產出 `rag/index/` 與 `rag_index.zip` 後，進入任務 **R2（`rag/qa.py`）**。

@@ -1,0 +1,5 @@
+# tw-invest-assistant 模組二（RAG：R1-R3）套件需求
+# 本機（HT Office PC / HT 筆電）或 Colab 執行：pip install -r requirements-rag.txt
+pypdf>=5.0.0
+sentence-transformers>=5.0.0
+faiss-cpu>=1.8.0
