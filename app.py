@@ -22,6 +22,7 @@ from __future__ import annotations
 import argparse
 import inspect
 import json
+import os
 import re
 import sys
 from pathlib import Path
@@ -802,10 +803,19 @@ class AppServices:
     def get_rag_engine(self) -> RAGQAEngine:
         if self._rag_engine is None:
             resolved = self.index_path
-            if not resolved.exists():
-                zip_fallback = REPO_ROOT / "rag" / "index" / "rag_index.zip"
-                if zip_fallback.is_file():
-                    resolved = zip_fallback
+            if resolved.is_dir() and (resolved / "faiss.index").is_file():
+                pass
+            elif resolved.is_file() and resolved.suffix.lower() == ".zip":
+                pass
+            else:
+                for cand in (
+                    resolved / "rag_index.zip",
+                    REPO_ROOT / "rag" / "index" / "rag_index.zip",
+                    REPO_ROOT / "rag_index.zip",
+                ):
+                    if cand.is_file():
+                        resolved = cand
+                        break
             self._rag_engine = RAGQAEngine(index_path=resolved, llm_model=self.model)
         return self._rag_engine
 
@@ -1124,11 +1134,14 @@ def launch_app(
 
 
 def parse_args(argv: Sequence[str] | None = None) -> argparse.Namespace:
+    in_hf_space = bool(os.environ.get("SPACE_ID"))
+    default_host = "0.0.0.0" if in_hf_space else "127.0.0.1"
+    default_port = int(os.environ.get("PORT") or os.environ.get("GRADIO_SERVER_PORT") or 7860)
     parser = argparse.ArgumentParser(
         description="模組三 A3｜tw-invest-assistant 雙分頁 Gradio 應用（法說會 RAG ＋ ETF 試算 Agent）"
     )
-    parser.add_argument("--host", default="127.0.0.1", help="監聽位址（預設 127.0.0.1）")
-    parser.add_argument("--port", type=int, default=7860, help="監聽埠號（預設 7860）")
+    parser.add_argument("--host", default=default_host, help="監聽位址（本機預設 127.0.0.1；HF Spaces 自動 0.0.0.0）")
+    parser.add_argument("--port", type=int, default=default_port, help="監聽埠號（預設 7860）")
     parser.add_argument("--share", action="store_true", help="啟用 Gradio 公開連結（*.gradio.live）")
     parser.add_argument("--debug", action="store_true", help="啟用 Gradio debug 模式")
     parser.add_argument(
@@ -1157,6 +1170,9 @@ def parse_args(argv: Sequence[str] | None = None) -> argparse.Namespace:
 
 def main(argv: Sequence[str] | None = None) -> int:
     configure_console_utf8()
+    # 相容 Hugging Face Spaces／Colab Secret 命名（Groq 或 GROQ_API_KEY 皆可）
+    if not os.environ.get("GROQ_API_KEY") and os.environ.get("Groq"):
+        os.environ["GROQ_API_KEY"] = os.environ["Groq"]
     args = parse_args(argv)
     services = AppServices(index_path=args.index_path, model=args.model)
     demo = build_app(services=services)
