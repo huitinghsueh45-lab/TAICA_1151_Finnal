@@ -4,6 +4,38 @@
 
 ---
 
+## 2026-12-15｜Session 3（設備：1、HT Office PC）
+
+### 完成項目
+1. **任務 A3（合併 RAG 與 ETF Agent 為雙分頁 Gradio 應用）**
+   - 安裝：`gradio 6.33.0`（更新 `requirements-rag.txt` 加入 `gradio>=5.0.0`）。
+   - 新增：`app.py`（單一雙分頁 Gradio 應用：分頁一「法說會 RAG 查證（2026 Q3）」、分頁二「ETF 試算 Agent（8 檔白名單）」＋內嵌 8 檔 ETF 參考資料表＋跨 Gradio 5/6 相容 `launch_app`）、`notebooks/FINAL_tw_invest_gradio.ipynb`（`FINAL_` 開頭 Colab 啟動筆記本，讀取 Colab Secret `Groq` → `GROQ_API_KEY` 與選用 `HF_TOKEN`，支援 Google Drive 掛載 `rag_index.zip` 或自動重建索引並開啟公開連結）、`rag/__init__.py`。
+   - 更新：`README.md`（清楚說明採單一雙分頁 Gradio 架構、Colab 與本機啟動步驟、金鑰規範與三大模組限制）。
+   - 驗收：`python app.py --preload-rag --check-only` 通過（Gradio 6.33.0 文青雜誌風格三頁籤建置成功、FAISS 460 筆切塊標籤一致性檢查通過、8 檔 ETF 載入正常）；自動化測試 4/4 通過（含本機 HTTP 200 實測啟動與關閉、自訂 CSS 與字體載入驗證、AST 零 `eval`/`exec`、Colab Notebook 合規檢查）。
+   - 版面微調：依使用者需求將 `app.py` 調整為文青雜誌風格（暖紙 `#F6F3EC` × 墨黑 `#1F1E1B` × 森林墨綠 `#2D4A3E`、標題 `Noto Serif TC` ＋ 內文 `Noto Sans TC` 16px 等寬數字），精簡主畫面並將技術架構、11 項財經名詞辭典與 ETF 參考表收整至獨立分頁 `03｜技術與名詞手冊`；標題定為「台股投資研究助理」、按鈕改「開始查詢」、強化展開檢索／JSON 區對比與白話呈現、左右 `STEP 1`/`STEP 2` 改為等寬對等卡片（`equal_height=True`）。
+   - ETF 白名單擴充與 FinMind 歷史含息報酬腳本：
+     - 擴充 `agent/etf_data.json` 為 **20 檔 ETF**（10 檔被動式：原 8 檔＋`009816 凱基台灣TOP 50`、`00929 復華台灣科技優息`；10 檔主動式：`00980A～00989A`）。
+     - 新增 `pipeline/fetch_etf_returns.py`（FinMind 免費資料集 `TaiwanStockPrice`＋`TaiwanStockDividend`，透過平盤參考價 `close - spread` 同時處理除息與 1 拆 4 股票分割；離線 `--dry-run` 驗收通過；待使用者設定 `$env:FINMIND_TOKEN` 實機同步寫入 `agent/etf_data.json`）。
+     - 同步更新 `agent/tools.py`（支援不配息 ETF `009816` `payouts_per_year=0` 防除零、`dca_simulate` 補上 `asof`）、`agent/agent.py` 與 `app.py`「20 檔 ETF 參考資料表」；並依使用者建議將 `app.py` 重構為四分頁（`01｜法說會 RAG`、`02｜ETF 試算`、`03｜技術與名詞`、`04｜課程脈絡與助教專區`）、頁碼出處與算式下移、移除單次回答重複免責句。
+2. **任務 I1（主網頁 `index.html` 整合）**
+   - 更新：`index.html`（維持純前端 5 年重訓預測與盤後速報；於頁首新增「AI 互動查證與試算入口」按鈕組連往 `FINAL_tw_invest_gradio.ipynb` 並預留 `GRADIO_LIVE_URL` 單點設定直連 `*.gradio.live`；頁尾新增完整「資料來源與系統限制」區塊涵蓋三大模組與純前端無金鑰聲明）。
+   - 驗收：`python pipeline/verify_browser_softmax.py` 全數通過（JS vs Python 誤差 `3.331e-16`、離線 `update_daily.py` 通過、`daily.yml` 排程維持註解）；`test_i1_index.py` 確認零金鑰外洩、3 組入口按鈕與資料來源／限制區塊齊全、Node.js `--check` JS 語法零錯誤。
+3. **任務 I2（靜態保底 `static_demo/` 與「示範結果」頁籤）**
+   - 新增：`static_demo/demo_results.json`（彙整 R3 實機 3 組 RAG：`Q01` 台積電、`Q06` 緯創、`Q10` 鴻海無答案拒答，與 A2 實機 3 組 ETF：`A01` 定期定額、`A04` 費用比較、`A09` 越權拒答＋合法改問）。
+   - 更新：`index.html`（新增頂部雙主頁籤切換「盤後快訊與 5 年預測」／「示範結果（離線保底）」、明示預先算好的靜態結果與免責聲明、內嵌 `<script id="sd">` 離線快照並同步支援 `fetch('static_demo/demo_results.json')`）、`README.md`、`PROGRESS.md`、`log.md`。
+   - 驗收：`sync_and_verify_i2.py` 確認 3 組 RAG＋3 組 ETF 完整內嵌、零金鑰外洩、JS 語法無誤；`python pipeline/verify_browser_softmax.py` 全數回歸通過（誤差 `3.331e-16`）。
+
+4. **I1／I2 動線優化與 20 檔 ETF 含息歷史報酬率除息校正寫入**
+   - 更新：`index.html`（將 I1「AI 互動查證與試算入口」移至雙主頁籤上方固定常駐，避免切到 I2 示範頁籤時看不到 I1 入口，並於 I2 底部加入一鍵返回分頁 1 按鈕；驗收零誤差通過）。
+   - 更新：`pipeline/fetch_etf_returns.py`、`agent/etf_data.json`（查核今日 22:12 已抓取之 40 份 FinMind ETF CSV 時，發現證交所除息日標記「X」會使 FinMind 回傳 `spread=0.0`，造成舊版將除息日報酬歸零；已修正為優先以 `TaiwanStockDividend` 計算 `c_t / (c_{t-1} - 現金股利)`、分割日如 `0050` `2025-06-18` 1 拆 4 續以 `close - spread` 還原，並加上空股利檔保護與延遲讀取 Token；重算回寫全部 20 檔 ETF `returns_asof=2026-12-15`，修正後 `0050` 與 `006208` 2026 年報酬從原本差近 10% 收斂至 `32.20%` vs `32.34%`、5.94 年 CAGR `21.82%` vs `21.94%`）。
+   - 驗收：`python pipeline/fetch_etf_returns.py --dry-run`（含 `spread=0.0` 除息測試）、`python pipeline/fetch_etf_returns.py`（20/20 檔寫入成功）、`python agent/tools.py`、`python agent/agent.py --eval --dry-run`（10/10）、`python app.py --preload-rag --check-only` 全數通過。
+
+### 下一階段待辦（SPEC 全數完工後之收尾與客製調整）
+- 提醒使用者回頭調整 `app.py`（Gradio 文青雜誌風 4 分頁網頁）尚有待修改的細節。
+- GitHub Push 啟用 GitHub Pages、測試 Colab 公開連結與錄製 1 分鐘 YouTube 介紹影片。
+
+---
+
 ## 2026-12-14｜Session 2（設備：1、HT Office PC）
 
 ### 完成項目
@@ -18,9 +50,22 @@
    - 驗收結果：
      - 完整性檢查全數通過：14/14 份 PDF 皆有索引、460 筆切塊之 `company` 與 `source_file` 前綴 100% 一致、L2 範數 1.000000、`rag_index.zip` 內容齊全。
      - 中英跨語言檢索初測通過：4 家公司（含中文查 2330／2454 英文文件）皆於 Top-2 命中核心財報／法說會頁碼；另觀察到 3231 MOPS PDF 含少數康熙部首字元（如 `⼈`、`⾦`），後續 R2/R3 可留意。
+2. **任務 R2（法說會問答模組 `rag/qa.py`）**
+   - 安裝：`aisuite[groq]`（`aisuite 0.2.0`、`groq 0.37.1`，未裝 `[all]`），更新 `requirements-rag.txt`。
+   - 新增：`rag/qa.py`（支援從 `rag/index/` 或 `rag_index.zip` 載入；啟動強制檢查 `company`/`doc_type` 與檔名一致；單公司取 4 段／未提及或多公司每家取 2 段；強制出處格式與「文件中沒提到」拒答；自動對應 Colab Secret `Groq` → `GROQ_API_KEY`；429 遞增重試 3 次；封鎖下架模型 `llama-3.1-8b-instant`；提供 `gradio_answer` 介面）。
+   - 驗收：單元測試 5/5 通過；真實 `rag/index/` 單公司（2454 取 4 段）與全公司（4 家各 2 段共 8 段）檢索實測通過；使用者完成 Groq 實機測試並加上互動提問模式。
+3. **任務 R3（驗收題組 `rag/run_eval.py` 與 `rag/eval_questions.md`）**
+   - 新增：`rag/run_eval.py`、`rag/eval_questions.md`（10 題：2330×2、2454 中文問英文×2、3231×2、6669 加分×1、跨公司比較×1、無答案題×2）。
+   - 檢索實測結果（`--retrieve-only`）：有答案題命中 **7 / 8**（`Q01–Q03`、`Q05–Q08` 命中期望頁碼）；`Q04` 因 `2454` 同時含中文逐字稿與純英文新聞稿，出現同語言偏置而未命中純英文第 2 頁，已照實揭露於報告並提出 3 項改善方案。使用者已跑完實機 10 題 `groq:openai/gpt-oss-20b` 評估（無答案拒答 2/2，有答案自動判定 4/8，結果已存 `rag/eval_questions.md`）。
+4. **任務 A1（ETF 基準資料 `agent/etf_data.json` 與工具庫 `agent/tools.py`）**
+   - 新增：`agent/etf_data.json`（8 檔 ETF：0050、006208、0056、00878、00919、00713、00692、00881，基準日 `2026-10-27`）、`agent/tools.py`（必做 `dca_simulate`、`get_etf_info`、`clarify` ＋加分 `compare_fee`、`dividend_estimate`；白名單派發，無 `eval`/`exec`）。
+   - 驗收：`python agent/tools.py` 3 組固定手算案例誤差 ≤ `1.82e-12`；負數、年數超界、未知 ETF、缺參數、布林偽裝、未知工具共 14 種異常全數走 `clarify`；單元測試 4/4 通過。
+5. **任務 A2（ETF 試算 Agent `agent/agent.py` 與 10 題路由評估）**
+   - 新增：`agent/__init__.py`（避免本機 `site-packages/agent` 同名套件遮蔽）、`agent/agent.py`（Router LLM 產 JSON → Python `json.loads` 與 `execute_tool_call` 白名單驗證執行 → Responder LLM 整理回答；預設 `groq:openai/gpt-oss-20b`、`reasoning_effort=low`、`max_tokens=2048`、封鎖 `llama-3.1-8b-instant`、Colab Secret `Groq` 自動對應 `GROQ_API_KEY`、429 遞增重試 3 次、單題／互動 REPL／`--eval`／`gradio_answer`）。
+   - 實機驗收：使用者以 `groq:openai/gpt-oss-20b` 執行 `python agent/agent.py --eval` 完成 10 題評估，路由通過率 **10/10（100.0%，達標 ≥ 8/9）**、越權拒答 **2/2**（`A09`「該買哪檔」與 `A10`「明年會漲嗎」皆明確拒絕並自動附上客觀改問範例），0 次 429 重試，實機報告已輸出至 `agent/routing_eval_report.md`。（細部抽查觀察：`A02` 因 `dca_simulate` 回傳 JSON 未含 `asof`，Responder 自行補寫日期 `2024-12-14`，可於後續順手補齊 `asof` 欄位。）
 
 ### 下一階段待辦
-- 進入模組二任務 **R2（`rag/qa.py`）**。
+- 進入模組三任務 **A3（合併 RAG 與 ETF Agent 為雙分頁 Gradio 並更新 `README.md`）**。
 
 ---
 

@@ -1,0 +1,833 @@
+{
+  "asof": "2026-10-27",
+  "returns_asof": "2026-12-15",
+  "currency": "TWD",
+  "source_note": "台灣 20 檔白名單 ETF 基準資料（10 檔被動式 ＋ 10 檔主動式，規格基準日 2026/10/27）。費用率採公開經理費與保管費參考值，歷史含息年度報酬率由 pipeline/fetch_etf_returns.py 透過 FinMind 自動計算填入；過去績效與參考殖利率均不代表未來報酬保證。",
+  "disclaimer": "僅供課程作業，非投資建議。",
+  "etfs": {
+    "0050": {
+      "code": "0050",
+      "name": "元大台灣50",
+      "issuer": "元大投信",
+      "etf_type": "被動式",
+      "category": "市值型",
+      "index_tracked": "臺灣50指數",
+      "management_fee_pct": 0.11,
+      "custody_fee_pct": 0.03,
+      "total_fee_pct": 0.14,
+      "dividend_freq": "半年配",
+      "payouts_per_year": 2,
+      "dividend_months": [
+        1,
+        7
+      ],
+      "ref_yield_pct": 3.2,
+      "note": "經理費採規模級距式調整，此處取 2026/10/27 參考年費率。",
+      "historical_returns": {
+        "status": "ok",
+        "first_trade_date": "2021-01-04",
+        "last_trade_date": "2026-12-15",
+        "trading_days": 1439,
+        "span_years": 5.94,
+        "annual_returns_pct": {
+          "2021": 19.86,
+          "2022": -21.37,
+          "2023": 27.52,
+          "2024": 48.64,
+          "2025": 36.87,
+          "2026": 32.2
+        },
+        "partial_years": [
+          "2026"
+        ],
+        "cagr_pct": 21.82,
+        "since_inception_return_pct": 223.22,
+        "dividend_events_count": 12,
+        "method": "FinMind TaiwanStockPrice ＋ TaiwanStockDividend（除息日以 c_t / (c_{t-1} - 現金股利) 還原，分割日以平盤參考價 close - spread 還原）",
+        "note": "統計區間 2021-01-04～2026-12-15（1439 個交易日，約 5.94 年）。 非完整年度：2026（自掛牌首日或統計截至日計算）。 過去含息績效僅供回顧參考，不代表未來表現。"
+      }
+    },
+    "006208": {
+      "code": "006208",
+      "name": "富邦台50",
+      "issuer": "富邦投信",
+      "etf_type": "被動式",
+      "category": "市值型",
+      "index_tracked": "臺灣50指數",
+      "management_fee_pct": 0.11,
+      "custody_fee_pct": 0.03,
+      "total_fee_pct": 0.14,
+      "dividend_freq": "半年配",
+      "payouts_per_year": 2,
+      "dividend_months": [
+        7,
+        11
+      ],
+      "ref_yield_pct": 3.0,
+      "note": "經理費採規模級距式調整，此處取 2026/10/27 參考年費率。",
+      "historical_returns": {
+        "status": "ok",
+        "first_trade_date": "2021-01-04",
+        "last_trade_date": "2026-12-15",
+        "trading_days": 1444,
+        "span_years": 5.94,
+        "annual_returns_pct": {
+          "2021": 19.81,
+          "2022": -21.46,
+          "2023": 27.93,
+          "2024": 50.11,
+          "2025": 35.91,
+          "2026": 32.34
+        },
+        "partial_years": [
+          "2026"
+        ],
+        "cagr_pct": 21.94,
+        "since_inception_return_pct": 225.06,
+        "dividend_events_count": 12,
+        "method": "FinMind TaiwanStockPrice ＋ TaiwanStockDividend（除息日以 c_t / (c_{t-1} - 現金股利) 還原，分割日以平盤參考價 close - spread 還原）",
+        "note": "統計區間 2021-01-04～2026-12-15（1444 個交易日，約 5.94 年）。 非完整年度：2026（自掛牌首日或統計截至日計算）。 過去含息績效僅供回顧參考，不代表未來表現。"
+      }
+    },
+    "009816": {
+      "code": "009816",
+      "name": "凱基台灣TOP 50",
+      "issuer": "凱基投信",
+      "etf_type": "被動式",
+      "category": "市值型／不配息",
+      "index_tracked": "臺灣指數公司特選臺灣TOP 50指數",
+      "management_fee_pct": 0.07,
+      "custody_fee_pct": 0.027,
+      "total_fee_pct": 0.097,
+      "dividend_freq": "不配息（自動再投入）",
+      "payouts_per_year": 0,
+      "dividend_months": [],
+      "ref_yield_pct": 0.0,
+      "note": "採收益不分配設計，股利自動滾入淨值複利再投資，並設有獲利篩選與權重上限。",
+      "historical_returns": {
+        "status": "ok",
+        "first_trade_date": "2026-02-03",
+        "last_trade_date": "2026-12-15",
+        "trading_days": 208,
+        "span_years": 0.86,
+        "annual_returns_pct": {
+          "2026": 21.81
+        },
+        "partial_years": [
+          "2026"
+        ],
+        "cagr_pct": null,
+        "since_inception_return_pct": 21.81,
+        "dividend_events_count": 0,
+        "method": "FinMind TaiwanStockPrice ＋ TaiwanStockDividend（除息日以 c_t / (c_{t-1} - 現金股利) 還原，分割日以平盤參考價 close - spread 還原）",
+        "note": "統計區間 2026-02-03～2026-12-15（208 個交易日，約 0.86 年）。 非完整年度：2026（自掛牌首日或統計截至日計算）。 掛牌未滿 1 年，不計算年化報酬率（僅列成立以來累積報酬）。 過去含息績效僅供回顧參考，不代表未來表現。"
+      }
+    },
+    "0056": {
+      "code": "0056",
+      "name": "元大高股息",
+      "issuer": "元大投信",
+      "etf_type": "被動式",
+      "category": "高股息型",
+      "index_tracked": "臺灣高股息指數",
+      "management_fee_pct": 0.3,
+      "custody_fee_pct": 0.035,
+      "total_fee_pct": 0.335,
+      "dividend_freq": "季配",
+      "payouts_per_year": 4,
+      "dividend_months": [
+        1,
+        4,
+        7,
+        10
+      ],
+      "ref_yield_pct": 7.5,
+      "note": "高股息選股策略，實際配息率隨成分股獲利與市場波動變動。",
+      "historical_returns": {
+        "status": "ok",
+        "first_trade_date": "2021-01-04",
+        "last_trade_date": "2026-12-15",
+        "trading_days": 1444,
+        "span_years": 5.94,
+        "annual_returns_pct": {
+          "2021": 18.76,
+          "2022": -17.67,
+          "2023": 56.85,
+          "2024": 7.67,
+          "2025": 11.97,
+          "2026": 30.78
+        },
+        "partial_years": [
+          "2026"
+        ],
+        "cagr_pct": 16.01,
+        "since_inception_return_pct": 141.79,
+        "dividend_events_count": 16,
+        "method": "FinMind TaiwanStockPrice ＋ TaiwanStockDividend（除息日以 c_t / (c_{t-1} - 現金股利) 還原，分割日以平盤參考價 close - spread 還原）",
+        "note": "統計區間 2021-01-04～2026-12-15（1444 個交易日，約 5.94 年）。 非完整年度：2026（自掛牌首日或統計截至日計算）。 過去含息績效僅供回顧參考，不代表未來表現。"
+      }
+    },
+    "00878": {
+      "code": "00878",
+      "name": "國泰永續高股息",
+      "issuer": "國泰投信",
+      "etf_type": "被動式",
+      "category": "高股息／ESG",
+      "index_tracked": "MSCI 臺灣 ESG 永續高股息精選 30 指數",
+      "management_fee_pct": 0.25,
+      "custody_fee_pct": 0.03,
+      "total_fee_pct": 0.28,
+      "dividend_freq": "季配",
+      "payouts_per_year": 4,
+      "dividend_months": [
+        2,
+        5,
+        8,
+        11
+      ],
+      "ref_yield_pct": 7.0,
+      "note": "結合 ESG 評級與歷史殖利率篩選。",
+      "historical_returns": {
+        "status": "ok",
+        "first_trade_date": "2021-01-04",
+        "last_trade_date": "2026-12-15",
+        "trading_days": 1444,
+        "span_years": 5.94,
+        "annual_returns_pct": {
+          "2021": 24.98,
+          "2022": -9.85,
+          "2023": 43.8,
+          "2024": 11.15,
+          "2025": 6.31,
+          "2026": 37.94
+        },
+        "partial_years": [
+          "2026"
+        ],
+        "cagr_pct": 17.75,
+        "since_inception_return_pct": 164.08,
+        "dividend_events_count": 24,
+        "method": "FinMind TaiwanStockPrice ＋ TaiwanStockDividend（除息日以 c_t / (c_{t-1} - 現金股利) 還原，分割日以平盤參考價 close - spread 還原）",
+        "note": "統計區間 2021-01-04～2026-12-15（1444 個交易日，約 5.94 年）。 非完整年度：2026（自掛牌首日或統計截至日計算）。 過去含息績效僅供回顧參考，不代表未來表現。"
+      }
+    },
+    "00919": {
+      "code": "00919",
+      "name": "群益台灣精選高息",
+      "issuer": "群益投信",
+      "etf_type": "被動式",
+      "category": "高股息型",
+      "index_tracked": "臺灣精選高息指數",
+      "management_fee_pct": 0.3,
+      "custody_fee_pct": 0.03,
+      "total_fee_pct": 0.33,
+      "dividend_freq": "季配",
+      "payouts_per_year": 4,
+      "dividend_months": [
+        3,
+        6,
+        9,
+        12
+      ],
+      "ref_yield_pct": 8.5,
+      "note": "依宣告與預估股利率調整成分股，參考殖利率非未來配息保證。",
+      "historical_returns": {
+        "status": "ok",
+        "first_trade_date": "2022-10-20",
+        "last_trade_date": "2026-12-15",
+        "trading_days": 1006,
+        "span_years": 4.15,
+        "annual_returns_pct": {
+          "2022": 9.06,
+          "2023": 46.76,
+          "2024": 17.59,
+          "2025": 7.28,
+          "2026": 28.14
+        },
+        "partial_years": [
+          "2022",
+          "2026"
+        ],
+        "cagr_pct": 25.72,
+        "since_inception_return_pct": 158.72,
+        "dividend_events_count": 14,
+        "method": "FinMind TaiwanStockPrice ＋ TaiwanStockDividend（除息日以 c_t / (c_{t-1} - 現金股利) 還原，分割日以平盤參考價 close - spread 還原）",
+        "note": "統計區間 2022-10-20～2026-12-15（1006 個交易日，約 4.15 年）。 非完整年度：2022, 2026（自掛牌首日或統計截至日計算）。 過去含息績效僅供回顧參考，不代表未來表現。"
+      }
+    },
+    "00929": {
+      "code": "00929",
+      "name": "復華台灣科技優息",
+      "issuer": "復華投信",
+      "etf_type": "被動式",
+      "category": "高股息／月配科技",
+      "index_tracked": "臺灣指數公司特選臺灣上市上櫃科技優息指數",
+      "management_fee_pct": 0.3,
+      "custody_fee_pct": 0.03,
+      "total_fee_pct": 0.33,
+      "dividend_freq": "月配",
+      "payouts_per_year": 12,
+      "dividend_months": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ],
+      "ref_yield_pct": 6.5,
+      "note": "聚焦上市櫃科技股之月配高息 ETF，具收益平準金機制，費率取規模逾 50 億元級距。",
+      "historical_returns": {
+        "status": "ok",
+        "first_trade_date": "2023-06-09",
+        "last_trade_date": "2026-12-15",
+        "trading_days": 855,
+        "span_years": 3.52,
+        "annual_returns_pct": {
+          "2023": 29.21,
+          "2024": 3.27,
+          "2025": 4.95,
+          "2026": 33.21
+        },
+        "partial_years": [
+          "2023",
+          "2026"
+        ],
+        "cagr_pct": 19.39,
+        "since_inception_return_pct": 86.55,
+        "dividend_events_count": 41,
+        "method": "FinMind TaiwanStockPrice ＋ TaiwanStockDividend（除息日以 c_t / (c_{t-1} - 現金股利) 還原，分割日以平盤參考價 close - spread 還原）",
+        "note": "統計區間 2023-06-09～2026-12-15（855 個交易日，約 3.52 年）。 非完整年度：2023, 2026（自掛牌首日或統計截至日計算）。 過去含息績效僅供回顧參考，不代表未來表現。"
+      }
+    },
+    "00713": {
+      "code": "00713",
+      "name": "元大台灣高息低波",
+      "issuer": "元大投信",
+      "etf_type": "被動式",
+      "category": "高股息／低波動",
+      "index_tracked": "臺灣指數公司特選高股息低波動指數",
+      "management_fee_pct": 0.3,
+      "custody_fee_pct": 0.035,
+      "total_fee_pct": 0.335,
+      "dividend_freq": "季配",
+      "payouts_per_year": 4,
+      "dividend_months": [
+        3,
+        6,
+        9,
+        12
+      ],
+      "ref_yield_pct": 6.8,
+      "note": "納入基本面與低波動因子篩選。",
+      "historical_returns": {
+        "status": "ok",
+        "first_trade_date": "2021-01-04",
+        "last_trade_date": "2026-12-15",
+        "trading_days": 1444,
+        "span_years": 5.94,
+        "annual_returns_pct": {
+          "2021": 30.91,
+          "2022": -7.25,
+          "2023": 46.26,
+          "2024": 15.79,
+          "2025": 2.8,
+          "2026": 21.64
+        },
+        "partial_years": [
+          "2026"
+        ],
+        "cagr_pct": 17.22,
+        "since_inception_return_pct": 157.13,
+        "dividend_events_count": 18,
+        "method": "FinMind TaiwanStockPrice ＋ TaiwanStockDividend（除息日以 c_t / (c_{t-1} - 現金股利) 還原，分割日以平盤參考價 close - spread 還原）",
+        "note": "統計區間 2021-01-04～2026-12-15（1444 個交易日，約 5.94 年）。 非完整年度：2026（自掛牌首日或統計截至日計算）。 過去含息績效僅供回顧參考，不代表未來表現。"
+      }
+    },
+    "00692": {
+      "code": "00692",
+      "name": "富邦公司治理",
+      "issuer": "富邦投信",
+      "etf_type": "被動式",
+      "category": "市值／ESG",
+      "index_tracked": "臺灣公司治理100指數",
+      "management_fee_pct": 0.15,
+      "custody_fee_pct": 0.03,
+      "total_fee_pct": 0.18,
+      "dividend_freq": "半年配",
+      "payouts_per_year": 2,
+      "dividend_months": [
+        7,
+        11
+      ],
+      "ref_yield_pct": 3.8,
+      "note": "篩選公司治理評鑑前 20% 之上市企業。",
+      "historical_returns": {
+        "status": "ok",
+        "first_trade_date": "2021-01-04",
+        "last_trade_date": "2026-12-15",
+        "trading_days": 1444,
+        "span_years": 5.94,
+        "annual_returns_pct": {
+          "2021": 22.72,
+          "2022": -19.48,
+          "2023": 27.85,
+          "2024": 41.4,
+          "2025": 32.67,
+          "2026": 31.0
+        },
+        "partial_years": [
+          "2026"
+        ],
+        "cagr_pct": 21.0,
+        "since_inception_return_pct": 210.45,
+        "dividend_events_count": 12,
+        "method": "FinMind TaiwanStockPrice ＋ TaiwanStockDividend（除息日以 c_t / (c_{t-1} - 現金股利) 還原，分割日以平盤參考價 close - spread 還原）",
+        "note": "統計區間 2021-01-04～2026-12-15（1444 個交易日，約 5.94 年）。 非完整年度：2026（自掛牌首日或統計截至日計算）。 過去含息績效僅供回顧參考，不代表未來表現。"
+      }
+    },
+    "00881": {
+      "code": "00881",
+      "name": "國泰台灣科技龍頭",
+      "issuer": "國泰投信",
+      "etf_type": "被動式",
+      "category": "科技主題型",
+      "index_tracked": "臺灣指數公司特選臺灣上市上櫃 FactSet 5G+ 通訊指數",
+      "management_fee_pct": 0.4,
+      "custody_fee_pct": 0.035,
+      "total_fee_pct": 0.435,
+      "dividend_freq": "半年配",
+      "payouts_per_year": 2,
+      "dividend_months": [
+        1,
+        8
+      ],
+      "ref_yield_pct": 4.5,
+      "note": "聚焦台灣半導體與科技供應鏈，產業集中度與波動較大。",
+      "historical_returns": {
+        "status": "ok",
+        "first_trade_date": "2021-01-04",
+        "last_trade_date": "2026-12-15",
+        "trading_days": 1444,
+        "span_years": 5.94,
+        "annual_returns_pct": {
+          "2021": 25.51,
+          "2022": -25.09,
+          "2023": 43.92,
+          "2024": 46.5,
+          "2025": 37.81,
+          "2026": 32.97
+        },
+        "partial_years": [
+          "2026"
+        ],
+        "cagr_pct": 24.24,
+        "since_inception_return_pct": 263.26,
+        "dividend_events_count": 11,
+        "method": "FinMind TaiwanStockPrice ＋ TaiwanStockDividend（除息日以 c_t / (c_{t-1} - 現金股利) 還原，分割日以平盤參考價 close - spread 還原）",
+        "note": "統計區間 2021-01-04～2026-12-15（1444 個交易日，約 5.94 年）。 非完整年度：2026（自掛牌首日或統計截至日計算）。 過去含息績效僅供回顧參考，不代表未來表現。"
+      }
+    },
+    "00980A": {
+      "code": "00980A",
+      "name": "主動野村臺灣優選",
+      "issuer": "野村投信",
+      "etf_type": "主動式",
+      "category": "台股主動成長",
+      "index_tracked": "主動操作（無追蹤指數，每日揭露持股）",
+      "management_fee_pct": 0.75,
+      "custody_fee_pct": 0.04,
+      "total_fee_pct": 0.79,
+      "dividend_freq": "季配",
+      "payouts_per_year": 4,
+      "dividend_months": [
+        2,
+        5,
+        8,
+        11
+      ],
+      "ref_yield_pct": 4.0,
+      "note": "台灣首批掛牌主動式 ETF，由經理團隊基本面量化雙軌篩選台股優選成長企業。",
+      "historical_returns": {
+        "status": "ok",
+        "first_trade_date": "2025-05-05",
+        "last_trade_date": "2026-12-15",
+        "trading_days": 397,
+        "span_years": 1.61,
+        "annual_returns_pct": {
+          "2025": 57.99,
+          "2026": 15.59
+        },
+        "partial_years": [
+          "2025",
+          "2026"
+        ],
+        "cagr_pct": 45.27,
+        "since_inception_return_pct": 82.62,
+        "dividend_events_count": 5,
+        "method": "FinMind TaiwanStockPrice ＋ TaiwanStockDividend（除息日以 c_t / (c_{t-1} - 現金股利) 還原，分割日以平盤參考價 close - spread 還原）",
+        "note": "統計區間 2025-05-05～2026-12-15（397 個交易日，約 1.61 年）。 非完整年度：2025, 2026（自掛牌首日或統計截至日計算）。 過去含息績效僅供回顧參考，不代表未來表現。"
+      }
+    },
+    "00981A": {
+      "code": "00981A",
+      "name": "主動統一台股增長",
+      "issuer": "統一投信",
+      "etf_type": "主動式",
+      "category": "台股主動成長",
+      "index_tracked": "主動操作（無追蹤指數，每日揭露持股）",
+      "management_fee_pct": 1.0,
+      "custody_fee_pct": 0.1,
+      "total_fee_pct": 1.1,
+      "dividend_freq": "季配",
+      "payouts_per_year": 4,
+      "dividend_months": [
+        3,
+        6,
+        9,
+        12
+      ],
+      "ref_yield_pct": 3.5,
+      "note": "聚焦台股大型權值與 AI／半導體高成長動能；費率採規模級距（逾 200 億級距 1.00%+0.10%）。",
+      "historical_returns": {
+        "status": "ok",
+        "first_trade_date": "2025-05-27",
+        "last_trade_date": "2026-12-15",
+        "trading_days": 381,
+        "span_years": 1.55,
+        "annual_returns_pct": {
+          "2025": 70.98,
+          "2026": 21.52
+        },
+        "partial_years": [
+          "2025",
+          "2026"
+        ],
+        "cagr_pct": 60.17,
+        "since_inception_return_pct": 107.78,
+        "dividend_events_count": 3,
+        "method": "FinMind TaiwanStockPrice ＋ TaiwanStockDividend（除息日以 c_t / (c_{t-1} - 現金股利) 還原，分割日以平盤參考價 close - spread 還原）",
+        "note": "統計區間 2025-05-27～2026-12-15（381 個交易日，約 1.55 年）。 非完整年度：2025, 2026（自掛牌首日或統計截至日計算）。 過去含息績效僅供回顧參考，不代表未來表現。"
+      }
+    },
+    "00982A": {
+      "code": "00982A",
+      "name": "主動群益台灣強棒",
+      "issuer": "群益投信",
+      "etf_type": "主動式",
+      "category": "台股主動強勢",
+      "index_tracked": "主動操作（無追蹤指數，每日揭露持股）",
+      "management_fee_pct": 0.8,
+      "custody_fee_pct": 0.04,
+      "total_fee_pct": 0.84,
+      "dividend_freq": "季配",
+      "payouts_per_year": 4,
+      "dividend_months": [
+        2,
+        5,
+        8,
+        11
+      ],
+      "ref_yield_pct": 4.5,
+      "note": "透過質化與量化選股策略動態配置台股強勢主軸產業。",
+      "historical_returns": {
+        "status": "ok",
+        "first_trade_date": "2025-05-22",
+        "last_trade_date": "2026-12-15",
+        "trading_days": 384,
+        "span_years": 1.57,
+        "annual_returns_pct": {
+          "2025": 50.95,
+          "2026": 12.95
+        },
+        "partial_years": [
+          "2025",
+          "2026"
+        ],
+        "cagr_pct": 40.59,
+        "since_inception_return_pct": 70.5,
+        "dividend_events_count": 6,
+        "method": "FinMind TaiwanStockPrice ＋ TaiwanStockDividend（除息日以 c_t / (c_{t-1} - 現金股利) 還原，分割日以平盤參考價 close - spread 還原）",
+        "note": "統計區間 2025-05-22～2026-12-15（384 個交易日，約 1.57 年）。 非完整年度：2025, 2026（自掛牌首日或統計截至日計算）。 過去含息績效僅供回顧參考，不代表未來表現。"
+      }
+    },
+    "00983A": {
+      "code": "00983A",
+      "name": "主動中信ARK創新",
+      "issuer": "中國信託投信",
+      "etf_type": "主動式",
+      "category": "全球主動創新",
+      "index_tracked": "主動操作（導入 ARK 顛覆式創新研究策略）",
+      "management_fee_pct": 0.85,
+      "custody_fee_pct": 0.1,
+      "total_fee_pct": 0.95,
+      "dividend_freq": "年配（視收益評價）",
+      "payouts_per_year": 1,
+      "dividend_months": [
+        10
+      ],
+      "ref_yield_pct": 0.0,
+      "note": "跨國股票主動式 ETF，聚焦 AI、基因定序、機器人等全球顛覆式創新主題，波動度高。",
+      "historical_returns": {
+        "status": "ok",
+        "first_trade_date": "2025-06-18",
+        "last_trade_date": "2026-12-15",
+        "trading_days": 366,
+        "span_years": 1.49,
+        "annual_returns_pct": {
+          "2025": 17.97,
+          "2026": -9.26
+        },
+        "partial_years": [
+          "2025",
+          "2026"
+        ],
+        "cagr_pct": 4.67,
+        "since_inception_return_pct": 7.05,
+        "dividend_events_count": 0,
+        "method": "FinMind TaiwanStockPrice ＋ TaiwanStockDividend（除息日以 c_t / (c_{t-1} - 現金股利) 還原，分割日以平盤參考價 close - spread 還原）",
+        "note": "統計區間 2025-06-18～2026-12-15（366 個交易日，約 1.49 年）。 非完整年度：2025, 2026（自掛牌首日或統計截至日計算）。 過去含息績效僅供回顧參考，不代表未來表現。"
+      }
+    },
+    "00984A": {
+      "code": "00984A",
+      "name": "主動安聯台灣高息",
+      "issuer": "安聯投信",
+      "etf_type": "主動式",
+      "category": "台股主動高息成長",
+      "index_tracked": "主動操作（無追蹤指數，每日揭露持股）",
+      "management_fee_pct": 0.7,
+      "custody_fee_pct": 0.04,
+      "total_fee_pct": 0.74,
+      "dividend_freq": "季配",
+      "payouts_per_year": 4,
+      "dividend_months": [
+        3,
+        6,
+        9,
+        12
+      ],
+      "ref_yield_pct": 6.0,
+      "note": "結合高股息與成長股多策略配置，具收益平準金機制。",
+      "historical_returns": {
+        "status": "ok",
+        "first_trade_date": "2025-07-14",
+        "last_trade_date": "2026-12-15",
+        "trading_days": 348,
+        "span_years": 1.42,
+        "annual_returns_pct": {
+          "2025": 13.49,
+          "2026": 9.8
+        },
+        "partial_years": [
+          "2025",
+          "2026"
+        ],
+        "cagr_pct": 16.75,
+        "since_inception_return_pct": 24.62,
+        "dividend_events_count": 5,
+        "method": "FinMind TaiwanStockPrice ＋ TaiwanStockDividend（除息日以 c_t / (c_{t-1} - 現金股利) 還原，分割日以平盤參考價 close - spread 還原）",
+        "note": "統計區間 2025-07-14～2026-12-15（348 個交易日，約 1.42 年）。 非完整年度：2025, 2026（自掛牌首日或統計截至日計算）。 過去含息績效僅供回顧參考，不代表未來表現。"
+      }
+    },
+    "00985A": {
+      "code": "00985A",
+      "name": "主動野村台灣50",
+      "issuer": "野村投信",
+      "etf_type": "主動式",
+      "category": "台股主動市值增強",
+      "index_tracked": "主動操作（參考臺灣50市值池彈性調倉）",
+      "management_fee_pct": 0.45,
+      "custody_fee_pct": 0.04,
+      "total_fee_pct": 0.49,
+      "dividend_freq": "年配",
+      "payouts_per_year": 1,
+      "dividend_months": [
+        10
+      ],
+      "ref_yield_pct": 3.0,
+      "note": "以台灣大型市值股為核心並由經理團隊主動加減碼，為國內主動式 ETF 費率相對親民代表。",
+      "historical_returns": {
+        "status": "ok",
+        "first_trade_date": "2025-07-21",
+        "last_trade_date": "2026-12-15",
+        "trading_days": 343,
+        "span_years": 1.4,
+        "annual_returns_pct": {
+          "2025": 33.43,
+          "2026": 27.84
+        },
+        "partial_years": [
+          "2025",
+          "2026"
+        ],
+        "cagr_pct": 46.37,
+        "since_inception_return_pct": 70.57,
+        "dividend_events_count": 1,
+        "method": "FinMind TaiwanStockPrice ＋ TaiwanStockDividend（除息日以 c_t / (c_{t-1} - 現金股利) 還原，分割日以平盤參考價 close - spread 還原）",
+        "note": "統計區間 2025-07-21～2026-12-15（343 個交易日，約 1.40 年）。 非完整年度：2025, 2026（自掛牌首日或統計截至日計算）。 過去含息績效僅供回顧參考，不代表未來表現。"
+      }
+    },
+    "00986A": {
+      "code": "00986A",
+      "name": "主動台新龍頭成長",
+      "issuer": "台新投信",
+      "etf_type": "主動式",
+      "category": "全球主動龍頭",
+      "index_tracked": "主動操作（全球龍頭護城河策略）",
+      "management_fee_pct": 1.0,
+      "custody_fee_pct": 0.25,
+      "total_fee_pct": 1.25,
+      "dividend_freq": "年配",
+      "payouts_per_year": 1,
+      "dividend_months": [
+        10
+      ],
+      "ref_yield_pct": 1.5,
+      "note": "跨國主動股票 ETF，布局全球 AI、健康成長與安全議題之產業龍頭（無收益平準金）。",
+      "historical_returns": {
+        "status": "ok",
+        "first_trade_date": "2025-08-27",
+        "last_trade_date": "2026-12-15",
+        "trading_days": 316,
+        "span_years": 1.3,
+        "annual_returns_pct": {
+          "2025": 14.84,
+          "2026": 6.24
+        },
+        "partial_years": [
+          "2025",
+          "2026"
+        ],
+        "cagr_pct": 16.53,
+        "since_inception_return_pct": 22.01,
+        "dividend_events_count": 0,
+        "method": "FinMind TaiwanStockPrice ＋ TaiwanStockDividend（除息日以 c_t / (c_{t-1} - 現金股利) 還原，分割日以平盤參考價 close - spread 還原）",
+        "note": "統計區間 2025-08-27～2026-12-15（316 個交易日，約 1.30 年）。 非完整年度：2025, 2026（自掛牌首日或統計截至日計算）。 過去含息績效僅供回顧參考，不代表未來表現。"
+      }
+    },
+    "00987A": {
+      "code": "00987A",
+      "name": "主動台新優勢成長",
+      "issuer": "台新投信",
+      "etf_type": "主動式",
+      "category": "台股主動成長",
+      "index_tracked": "主動操作（無追蹤指數，每日揭露持股）",
+      "management_fee_pct": 0.75,
+      "custody_fee_pct": 0.035,
+      "total_fee_pct": 0.785,
+      "dividend_freq": "年配",
+      "payouts_per_year": 1,
+      "dividend_months": [
+        10
+      ],
+      "ref_yield_pct": 2.5,
+      "note": "聚焦具全球供應鏈競爭力之台股成長企業，具收益平準金機制。",
+      "historical_returns": {
+        "status": "ok",
+        "first_trade_date": "2025-12-30",
+        "last_trade_date": "2026-12-15",
+        "trading_days": 232,
+        "span_years": 0.96,
+        "annual_returns_pct": {
+          "2025": 0.8,
+          "2026": 5.54
+        },
+        "partial_years": [
+          "2025",
+          "2026"
+        ],
+        "cagr_pct": null,
+        "since_inception_return_pct": 6.38,
+        "dividend_events_count": 0,
+        "method": "FinMind TaiwanStockPrice ＋ TaiwanStockDividend（除息日以 c_t / (c_{t-1} - 現金股利) 還原，分割日以平盤參考價 close - spread 還原）",
+        "note": "統計區間 2025-12-30～2026-12-15（232 個交易日，約 0.96 年）。 非完整年度：2025, 2026（自掛牌首日或統計截至日計算）。 掛牌未滿 1 年，不計算年化報酬率（僅列成立以來累積報酬）。 過去含息績效僅供回顧參考，不代表未來表現。"
+      }
+    },
+    "00988A": {
+      "code": "00988A",
+      "name": "主動統一全球創新",
+      "issuer": "統一投信",
+      "etf_type": "主動式",
+      "category": "全球主動創新",
+      "index_tracked": "主動操作（全球六大創新主題）",
+      "management_fee_pct": 1.2,
+      "custody_fee_pct": 0.1,
+      "total_fee_pct": 1.3,
+      "dividend_freq": "年配",
+      "payouts_per_year": 1,
+      "dividend_months": [
+        10
+      ],
+      "ref_yield_pct": 1.0,
+      "note": "跨國布局 AI 基建、機器人、軟體與國防航太等創新題材（費率採逾 100 億元級距 1.20%+0.10%）。",
+      "historical_returns": {
+        "status": "ok",
+        "first_trade_date": "2025-11-05",
+        "last_trade_date": "2026-12-15",
+        "trading_days": 270,
+        "span_years": 1.11,
+        "annual_returns_pct": {
+          "2025": -1.08,
+          "2026": 20.44
+        },
+        "partial_years": [
+          "2025",
+          "2026"
+        ],
+        "cagr_pct": 17.11,
+        "since_inception_return_pct": 19.14,
+        "dividend_events_count": 0,
+        "method": "FinMind TaiwanStockPrice ＋ TaiwanStockDividend（除息日以 c_t / (c_{t-1} - 現金股利) 還原，分割日以平盤參考價 close - spread 還原）",
+        "note": "統計區間 2025-11-05～2026-12-15（270 個交易日，約 1.11 年）。 非完整年度：2025, 2026（自掛牌首日或統計截至日計算）。 過去含息績效僅供回顧參考，不代表未來表現。"
+      }
+    },
+    "00989A": {
+      "code": "00989A",
+      "name": "主動摩根美國科技",
+      "issuer": "摩根投信",
+      "etf_type": "主動式",
+      "category": "美股主動科技",
+      "index_tracked": "主動操作（美國領先科技股策略）",
+      "management_fee_pct": 0.75,
+      "custody_fee_pct": 0.15,
+      "total_fee_pct": 0.9,
+      "dividend_freq": "季配",
+      "payouts_per_year": 4,
+      "dividend_months": [
+        3,
+        6,
+        9,
+        12
+      ],
+      "ref_yield_pct": 1.5,
+      "note": "由摩根投信操盤之跨國美股科技主動式 ETF，具收益平準金機制。",
+      "historical_returns": {
+        "status": "ok",
+        "first_trade_date": "2025-10-22",
+        "last_trade_date": "2026-12-15",
+        "trading_days": 279,
+        "span_years": 1.15,
+        "annual_returns_pct": {
+          "2025": -0.26,
+          "2026": -1.06
+        },
+        "partial_years": [
+          "2025",
+          "2026"
+        ],
+        "cagr_pct": -1.15,
+        "since_inception_return_pct": -1.32,
+        "dividend_events_count": 0,
+        "method": "FinMind TaiwanStockPrice ＋ TaiwanStockDividend（除息日以 c_t / (c_{t-1} - 現金股利) 還原，分割日以平盤參考價 close - spread 還原）",
+        "note": "統計區間 2025-10-22～2026-12-15（279 個交易日，約 1.15 年）。 非完整年度：2025, 2026（自掛牌首日或統計截至日計算）。 過去含息績效僅供回顧參考，不代表未來表現。"
+      }
+    }
+  }
+}

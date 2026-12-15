@@ -1,6 +1,6 @@
 # PROGRESS.md｜跨工作區／跨設備交接摘要
 
-> 最後更新：2026-12-14（台灣時間）｜最近執行設備：**1、HT Office PC**｜可切換設備：1、HT Office PC／2、HT 筆電
+> 最後更新：2026-12-15（台灣時間）｜最近執行設備：**1、HT Office PC**｜可切換設備：1、HT Office PC／2、HT 筆電
 
 ---
 
@@ -43,10 +43,13 @@
 | 模組一 | **P3 切分與訓練** | 已完成並通過自動核對 | `pipeline/train_softmax.py`（後半）、`data/model_weights.json`、`data/train_report.json`、`docs/p3_train_report.md`（最佳 `C=5e-05`；val_acc `47.66%` vs 基準 `40.88%`；val_ll `0.9382` vs 訓練先驗 `1.1691`；0 洩漏；NumPy vs sklearn 誤差 `0.000e+00`） |
 | 模組一 | **P4 驗證報告與網頁更新** | 已完成並通過驗收（模組一全數完工） | `index.html`、`real_data.json`、`.github/workflows/daily.yml`（排程維持註解）、`pipeline/update_web_model.py`、`pipeline/verify_browser_softmax.py`（JS vs Python 最大誤差 `3.331e-16`；`update_daily.py` 離線全流程通過；瀏覽器實測零錯誤） |
 | 模組二 | **R1 建索引** | 已完成並通過實機驗收 | `rag/pdfs/` 14 份合規 PDF（168 頁、460 切塊、0 掃描警告）、`rag/build_index.py`、`requirements-rag.txt`、`docs/sources.md`、`docs/r1_index_report.md`、`rag/index/`（`google/embeddinggemma-300m`、`dim=768`、`faiss.index` + `chunks.jsonl` + `index_meta.json` + `rag_index.zip` 1.42 MB；中英跨語言初測 4 家皆命中 Top-2） |
-| 模組二 | **R2 法說會問答** | 待執行（下一個任務） | `rag/qa.py`（載入標籤一致檢查、公司過濾 4 段／跨公司每家 2 段、固定出處格式與「文件中沒提到」、`aisuite[groq]` + Secret `Groq` + 429 重試 3 次） |
-| 模組二 | **R3 驗收題組** | 未開始 | `rag/eval_questions.md` |
-| 模組三 | **A1–A3 ETF Agent** | 未開始 | `agent/etf_data.json`、`agent/tools.py`、`agent/agent.py` |
-| 整合 | **I1–I2 網頁整合與靜態保底** | 未開始 | `index.html`、`static_demo/` |
+| 模組二 | **R2 法說會問答** | 已完成並由使用者實機測試 | `rag/qa.py`（支援單行與互動模式、啟動驗證 460 筆標籤、公司路由、出處格式、429 重試 3 次、`gradio_answer`）、`requirements-rag.txt` |
+| 模組二 | **R3 驗收題組** | 已完成實機 10 題 LLM 評估（待人工抽核勾選） | `rag/run_eval.py`、`rag/eval_questions.md`（10 題 `groq:openai/gpt-oss-20b` 實測完成；有答案自動判定 4/8、無答案拒答 2/2，並記錄跨語言偏置觀察） |
+| 模組三 | **A1 ETF 工具庫** | 已完成並通過驗收 | `agent/etf_data.json`（8 檔 ETF，基準日 `2026-10-27`）、`agent/tools.py`（必做 `dca_simulate`、`get_etf_info`、`clarify`＋加分 `compare_fee`、`dividend_estimate`；禁止 `eval`/`exec`；3 組手算誤差 ≤ `1.82e-12`；14 種異常全走 `clarify`） |
+| 模組三 | **A2 ETF 試算 Agent** | 已完成並通過實機 10/10 驗收 | `agent/__init__.py`、`agent/agent.py`、`agent/routing_eval_report.md`（實機 `groq:openai/gpt-oss-20b` 路由通過率 **10/10 = 100%** ≥ 8/9、越權拒答 **2/2** 且自動附合法客觀改問建議、429 重試 0 次、AST 零 `eval`/`exec`） |
+| 模組三 | **A3 併入 Gradio** | 已完成並通過實機寫入與驗收（20 檔 ETF 含息歷史報酬率已寫入） | `app.py`、`notebooks/FINAL_tw_invest_gradio.ipynb`、`pipeline/fetch_etf_returns.py`、`agent/etf_data.json`（20 檔 ETF：`returns_asof=2026-12-15`，修正 FinMind 除息日 `spread=0` 問題，0050/006208 2026 報酬誤差縮小至 0.14%）、`rag/__init__.py`、`requirements-rag.txt`、`README.md` |
+| 整合 | **I1 網頁整合** | 已完成並優化動線通過驗收 | `index.html`（AI 互動入口 3 顆按鈕固定常駐於雙頁籤上方，切換至 I2 不會消失；下方固定「資料來源與系統限制」；零金鑰外洩、JS 語法與 `verify_browser_softmax.py` 誤差 `3.331e-16` 全數通過） |
+| 整合 | **I2 靜態保底** | 已完成並通過驗收（SPEC 全數 12 項任務完工） | `static_demo/demo_results.json`、`index.html`（雙分頁切換「分頁 1｜盤後快訊與 5 年預測」／「分頁 2｜示範結果：3 組 RAG＋3 組 ETF」＋底部返回按鈕，內嵌 `<script id="sd">` 離線快照；關掉 Colab 與 `file://` 離線開啟皆正常顯示） |
 
 ### 已完成關鍵檔案路徑
 
@@ -61,20 +64,24 @@
 - `pipeline/verify_browser_softmax.py`：P4 綜合驗收腳本（Node/V8 執行 `index.html` `inf(x)` 比對 Python `< 1e-6`、`update_daily.py` 離線全流程驗證、`daily.yml` 排程註解檢查）。
 - `index.html`、`real_data.json`：已更新 5 年重訓權重（`C=5e-05`、`asof=2026-12-10`）、混淆矩陣、`P(上漲)` 門檻表、W5 並列比較表與誠實限制說明。
 - `rag/build_index.py`、`requirements-rag.txt`：R1 法說會建索引腳本（4 位數檔名強制檢核、掃描型 PDF 警告、1000/200 切塊、EmbeddingGemma + FAISS + zip 打包）。
-- `docs/sources.md`、`docs/r1_index_report.md`：14 份法說會 PDF 來源與頁數／切塊統計表（2330: 5 份 139 塊、2454: 4 份 105 塊、3231: 3 份 13 塊、6669: 2 份 203 塊）。
+- `rag/qa.py`：R2 法說會 RAG 問答模組（`RAGIndex`、`RAGQAEngine`、`gradio_answer`、CLI；支援目錄或 `rag_index.zip` 載入、強制標籤一致檢查、公司路由、固定出處格式、「文件中沒提到」拒答、`aisuite[groq]` + 429 重試 3 次）。
+- `rag/run_eval.py`、`rag/eval_questions.md`：R3 10 題法說會驗收題組、檢索／LLM 批次評估腳本與跨語言偏置分析報告。
+- `agent/etf_data.json`、`agent/tools.py`、`agent/__init__.py`：A1 8 檔 ETF 基準資料（2026/10/27）與 5 項白名單試算工具（嚴格 Schema 驗證，無 `eval`/`exec`；`__init__.py` 防止與本機 `site-packages/agent` 衝突）。
+- `agent/agent.py`、`agent/routing_eval_report.md`：A2 ETF 試算 Agent（Router LLM 產 JSON → Python `json.loads` 與 `execute_tool_call` 白名單驗證執行 → Responder LLM 整理回答；實機 10/10 通過、越權拒答 2/2 並附合法客觀改問範例）。
+- `app.py`、`notebooks/FINAL_tw_invest_gradio.ipynb`、`rag/__init__.py`、`README.md`：A3 四分頁文青雜誌風格 Gradio 整合應用（`01｜法說會 RAG`、`02｜ETF 試算`、`03｜技術與名詞`、`04｜課程脈絡與助教專區`）與 Colab 公開連結啟動筆記本。
+- `pipeline/fetch_etf_returns.py`：20 檔白名單 ETF（10 檔被動式含 `009816`/`00929`＋10 檔主動式 `00980A～00989A`）FinMind 免費資料集含息＋分割還原報酬自動計算腳本。
+- `static_demo/demo_results.json`、`index.html`：I1–I2 純前端主網頁整合（Colab Gradio 按鈕、資料來源與系統限制、離線保底「示範結果」頁籤與 3 組 RAG＋3 組 ETF 預跑結果）。
 
 ---
 
-## 4. 下一個 Session 要立即解決的任務
+## 4. 下一個 Session 要立即解決的任務（收尾與加分項目）
 
-1. **進入模組二任務 R2（法說會問答 `rag/qa.py`，供 Gradio 使用）**：
-   - 載入 `rag/index/` 後自動驗證每筆 chunk 的 `company` 標籤與 `source_file` 檔名前綴一致（不一致即中止，防 W7 標籤放反）。
-   - 檢索策略：問題含公司名或代號 → 只檢索該公司取 4 段；未提及 → 每家公司各取 2 段。
-   - 回答必附出處 `（出處：公司，檔名，PDF 第 N 頁）`；資料不足固定答「文件中沒提到」，不得以模型自身知識補答。
-   - LLM 使用 Groq via `aisuite[groq]`（不裝 `[all]`；Colab Secret 名稱 `Groq` 對應 `GROQ_API_KEY`），429 重試最多 3 次且間隔遞增。
-   - 並附「僅供課程作業，非投資建議」。
-2. **後續 R3（`rag/eval_questions.md`）**：設計必做題組（含中文問 2454 英文、跨公司比較、無答案題）並人工抽核 ≥ 5 題頁碼出處。
+1. **回頭調整 `app.py`（Gradio 文青雜誌風 4 分頁網頁）尚有待修改的細節**（依使用者先前交代提醒）。
+2. **GitHub Pages 上線、Colab 公開連結填寫與 1 分鐘 YouTube 介紹影片**：
+   - `git push` 至 GitHub 並確認 GitHub Pages 開啟正常（`index.html` 上方固定 I1 入口、兩分頁與離線示範正常顯示）。
+   - 於 Colab 啟動 `notebooks/FINAL_tw_invest_gradio.ipynb`，取得 `https://xxxx.gradio.live` 後填入 `index.html` 的 `GRADIO_LIVE_URL`。
+   - 依需求補齊 `ai_log/` 內各模組之截圖與「我的理解」，以及確認是否取消 `.github/workflows/daily.yml` 每日排程註解。
 3. **跨設備提醒（若下個 Session 換到 HT 筆電）**：
-   - 確認 Google 雲端硬碟亮綠勾（`rag/index/` 與 `rag_index.zip` 已自動同步）、依需求執行 `pip install -r requirements.txt` / `requirements-rag.txt` 後開新對話讀 `AGENTS.md`、`PROGRESS.md`、`log.md`。
+   - 確認 Google 雲端硬碟亮綠勾、依需求安裝 `requirements.txt` / `requirements-rag.txt` 後開新對話讀 `AGENTS.md`、`PROGRESS.md`、`log.md`。
 
 *僅供課程作業，非投資建議。*
