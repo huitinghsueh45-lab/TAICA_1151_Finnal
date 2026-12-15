@@ -30,6 +30,10 @@
    - 更新：`pipeline/fetch_etf_returns.py`、`agent/etf_data.json`（查核今日 22:12 已抓取之 40 份 FinMind ETF CSV 時，發現證交所除息日標記「X」會使 FinMind 回傳 `spread=0.0`，造成舊版將除息日報酬歸零；已修正為優先以 `TaiwanStockDividend` 計算 `c_t / (c_{t-1} - 現金股利)`、分割日如 `0050` `2025-06-18` 1 拆 4 續以 `close - spread` 還原，並加上空股利檔保護與延遲讀取 Token；重算回寫全部 20 檔 ETF `returns_asof=2026-12-15`，修正後 `0050` 與 `006208` 2026 年報酬從原本差近 10% 收斂至 `32.20%` vs `32.34%`、5.94 年 CAGR `21.82%` vs `21.94%`）。
    - 驗收：`python pipeline/fetch_etf_returns.py --dry-run`（含 `spread=0.0` 除息測試）、`python pipeline/fetch_etf_returns.py`（20/20 檔寫入成功）、`python agent/tools.py`、`python agent/agent.py --eval --dry-run`（10/10）、`python app.py --preload-rag --check-only` 全數通過。
 
+5. **主網頁 `index.html` 極簡化、整合 A3 直連切換與課程說明收整至 A3**
+   - 更新：`index.html`（統一樣式為與 A3 呼應之暖紙墨綠文青雜誌風；上方常駐 A3 三大連結入口「法說會 RAG 查證」「ETF 試算（20 檔）」「課程脈絡與名詞手冊」，並新增免改程式碼之「貼上 Gradio 即時網址」直連設定與 `?gradio=` 支援；移除主畫面冗長課程說明，將「交易日期」與「門檻滑桿＋50%/60%/70% 快捷按鈕」置於最前方，把「模型驗證報告與 W5 比較」、「模擬測試情境 A/B/C」與「資料來源與系統限制」改為俐落預設收合卡，並修正窄螢幕 `<=620px` 報告表頭隱藏問題）。
+   - 更新：`app.py`（將主網頁移除之 Week4 模擬情境 A/B/C 說明、Week5 5 年重訓脈絡與 I1/I2 雙站保底架構整合驗收紀錄，統一收整進 `04｜課程脈絡與助教專區`）。
+
 ### 下一階段待辦（SPEC 全數完工後之收尾與客製調整）
 - 提醒使用者回頭調整 `app.py`（Gradio 文青雜誌風 4 分頁網頁）尚有待修改的細節。
 - GitHub Push 啟用 GitHub Pages、測試 Colab 公開連結與錄製 1 分鐘 YouTube 介紹影片。

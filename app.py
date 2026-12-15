@@ -590,10 +590,11 @@ def build_course_practice_markdown(model: str) -> str:
 | 課程單元 | 課堂核心概念 | 本專案之技術實踐與落地運用 |
 |---|---|---|
 | **Week3｜Prompt 工程與查證約束** | 系統提示詞設計、拒答邊界、輸出格式控制 | 實作於法說會 RAG 嚴格約束「僅依原文作答、無資料固定答『文件中沒提到』」，並要求 ETF 路由器僅輸出單一合法 JSON，杜絕格式發散。 |
-| **Week4｜財經白名單語氣與合規揭露** | 專業領域風險控管、合規用語與誠實揭露 | 全站採客觀中立語氣，明示不預測股價、不建議買賣；遇到「該買哪檔／明年會漲嗎」自動婉拒並提供可直接複製的合法客觀比較問法。 |
-| **Week5｜機器學習預測與純前端部署** | Softmax 多分類迴歸、盤後速報與 GitHub Pages | 擴充為 50 檔台灣 50 成分股近 5 年重訓管線，導入**時間序列切分＋10 交易日防洩漏空白期**，完整揭露混淆矩陣、門檻勝率與與 Week5 舊基準並列比較。 |
+| **Week4｜財經白名單語氣與合規揭露** | 專業領域風險控管、合規用語與誠實揭露 | 全站採客觀中立語氣，明示不預測股價、不建議買賣；主網頁（`index.html`）進階選單內建 **情境 A（超過 5 檔）／情境 B（僅 2 檔）／情境 C（0 檔＋機率加總異常）** 供驗證 Week4 例外規則與 70% 測試門檻切換；ETF 端遇「該買哪檔／明年會漲嗎」自動婉拒並提供合法客觀改問範例。 |
+| **Week5｜機器學習預測與純前端部署** | Softmax 多分類迴歸、盤後速報與 GitHub Pages | 擴充為 50 檔台灣 50 成分股近 5 年重訓管線，導入**時間序列切分＋10 交易日防洩漏空白期**（60,616 筆樣本、最佳 `C=5e-05`），完整揭露混淆矩陣、門檻勝率、倖存者偏差與與 Week5 舊基準並列比較；純前端瀏覽器直接推論（與 Python 誤差 `3.331e-16`）。 |
 | **Week7｜向量檢索與 RAG 架構** | 文件切塊（Chunking）、多語 Embedding、FAISS 檢索 | 全面換用 2026 Q3 四家公司 14 份真實法說會／財報 PDF（460 切塊），並針對 Week7 曾發生的標籤錯置問題加入**啟動自動檢核檔名與公司標籤**防呆。 |
-| **Week8｜Tool-Using Agent 實務** | LLM 規劃工具呼叫、Schema 驗證、人機協作 | 建立 20 檔白名單 ETF 三段式 Agent（`dca_simulate`、`get_etf_info`、`compare_fee`、`dividend_estimate`、`clarify`），並串接 FinMind 自動計算含息＋分割還原歷史報酬率。 |
+| **Week8｜Tool-Using Agent 實務** | LLM 規劃工具呼叫、Schema 驗證、人機協作 | 建立 20 檔白名單 ETF 三段式 Agent（`dca_simulate`、`get_etf_info`、`compare_fee`、`dividend_estimate`、`clarify`），並串接 FinMind 自動計算含息＋分割還原歷史報酬率（已針對證交所除息日 `spread=0` 校正）。 |
+| **W16 整合｜純前端主站＋雙站保底架構** | I1 網頁整合、I2 靜態離線保底展示 | GitHub Pages 主網頁（`index.html`）維持極簡純前端、零 API 金鑰；所有課程脈絡說明集中於本互動網頁，並於主網頁提供一鍵開啟連結與「離線示範」頁籤（`static_demo/demo_results.json`，3 組 RAG＋3 組 ETF），確保 Colab 斷線仍可完整驗收展示。 |
 
 ---
 
@@ -622,7 +623,10 @@ def build_ta_zone_markdown() -> str:
 | **全域規範與金鑰安全** | Section 0 | 未改動 Week5／Week7／Week8 原檔；Colab 皆為 `FINAL_` 複本；金鑰走環境變數／Secrets（`Groq` → `GROQ_API_KEY`）；零 `eval`/`exec`。 | `AGENTS.md`、`README.md`、`notebooks/FINAL_tw_invest_gradio.ipynb` |
 | **模組一｜5 年重訓預測** | P1–P4 | 50 檔 × 3 資料集 150/150 CSV（0% 缺漏）；60,616 樣本、10 日空白零洩漏；最佳 `C=5e-05`（val_acc `47.66%` vs 基準 `40.88%`、ll `0.9382`）；瀏覽器 JS vs Python 誤差 `3.331e-16`。 | `docs/p1_fetch_summary.md`、`docs/p2_feature_label_audit.md`、`docs/p3_train_report.md`、`index.html` |
 | **模組二｜法說會 RAG** | R1–R3 | 14 份合規 PDF、168 頁、460 切塊、0 掃描警告；啟動 100% 標籤一致性檢查；10 題實機評估（無答案拒答 **2/2**，並誠實揭露 `Q04` 中英混合語料同語言偏置與 3 項改善方案）。 | `docs/r1_index_report.md`、`rag/eval_questions.md`、`rag/qa.py` |
-| **模組三｜ETF 試算 Agent** | A1–A3 | 3 組手算誤差 `≤ 1.82e-12`；14 種異常全走 `clarify`；10 題實機路由評估 **10/10（100%，目標 ≥ 8/9）**、越權拒答 **2/2**；已擴充至 20 檔 ETF＋雙分頁 Gradio 整合。 | `agent/tools.py`、`agent/routing_eval_report.md`、`app.py` |
+| **模組三｜ETF 試算 Agent** | A1–A3 | 3 組手算誤差 `≤ 1.82e-12`；14 種異常全走 `clarify`；10 題實機路由評估 **10/10（100%，目標 ≥ 8/9）**、越權拒答 **2/2**；20 檔 ETF 含息＋分割還原報酬率已寫入（`returns_asof=2026-12-15`，0050／006208 2026 誤差 0.14%）。 | `agent/tools.py`、`agent/routing_eval_report.md`、`agent/etf_data.json`、`app.py` |
+| **雙站整合與離線保底** | I1–I2 | GitHub Pages（`index.html`）已上線並通過 6/6 線上驗收（HTTP 200、0 Console 錯誤）；上方常駐一鍵開啟本互動站（支援 Colab 與動態貼入 Gradio 連結），「離線示範」頁籤讀取 `static_demo/demo_results.json`（3 組 RAG＋3 組 ETF），關掉 Colab 仍可完整展示。 | `index.html`、`static_demo/demo_results.json` |
+
+> **主網頁（`index.html`）操作與課程驗證對照**：為維持主網頁簡潔易操作，所有課程背景與說明皆收整於本專區；主網頁預設呈現「日期快選＋門檻滑桿＋盤後選股報告」，若助教需驗證 **Week4 例外規則（情境 A 超過 5 檔／情境 B 僅 2 檔／情境 C 0 檔加機率異常，模擬情境中點擊報告標題日期亦可自選日期）** 或 **Week5 vs 5 年重訓完整混淆矩陣與比較表**，展開主網頁之「進階：切換模擬測試情境」與「模型驗證報告與 W5 比較」折疊卡即可檢視。
 
 ---
 

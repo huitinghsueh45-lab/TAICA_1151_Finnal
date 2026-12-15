@@ -5,153 +5,181 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>台股投資研究助理｜盤後快訊 × 法說會 RAG × ETF 試算</title>
 <style>
-:root{--bg:#FBFBF8;--ink:#22313F;--sub:#6B7885;--ac:#4A90C2;--up:#E5534B;--dn:#2FA37A;--fl:#9AA5B1;--ln:#E4E8EB;--sf:"Noto Serif TC","Songti TC","Source Han Serif TC",serif}
+:root{--bg:#F6F3EC;--card:#FFFDF9;--ink:#1F1E1B;--sub:#646058;--ac:#2D4A3E;--ac2:#3A6F99;--up:#C94A38;--dn:#2A8A68;--fl:#8E8A80;--ln:#E4DFD3;--sf:"Noto Serif TC","Songti TC","Source Han Serif TC",serif}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.7 system-ui,-apple-system,"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif}
-.w{max-width:720px;margin:0 auto;padding:28px 16px 48px}
-.mast{padding-bottom:18px;border-bottom:3px solid var(--ac);margin-bottom:14px}
-.mast h1{font:300 46px/1.1 var(--sf);letter-spacing:.14em;margin:0 0 10px}
-.mast p{margin:0 0 10px;color:var(--sub);font-size:14px}
-.pill{display:inline-block;padding:2px 12px;border-radius:99px;background:#E8F1F8;color:#2E6D9C;font-size:12px;margin-right:6px}
-details.set{background:#fff;border:1px solid var(--ln);border-radius:12px;padding:10px 14px;margin-bottom:16px}
-details.set summary{cursor:pointer;font-weight:600;color:var(--ac)}
-.ctl{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin-top:10px}
-.ctl select{font:inherit;padding:6px 8px;border-radius:8px;border:1px solid var(--ln);max-width:100%}
-.ctl input{accent-color:var(--ac);vertical-align:middle}
+.w{max-width:760px;margin:0 auto;padding:24px 16px 44px}
+.mast{padding-bottom:14px;border-bottom:2px solid var(--ac);margin-bottom:14px}
+.mast-top{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px}
+.mast h1{font:600 32px/1.2 var(--sf);letter-spacing:.06em;margin:0}
+.mast p{margin:6px 0 10px;color:var(--sub);font-size:13.5px}
+.pill{display:inline-block;padding:2px 10px;border-radius:99px;background:#EAE5D9;color:#3D3A33;font-size:12px;margin-right:6px;font-weight:500}
+.portal{background:var(--card);border:1px solid var(--ln);border-left:4px solid var(--ac);border-radius:14px;padding:13px 16px;margin-bottom:14px;box-shadow:0 3px 14px rgba(31,30,27,.04)}
+.portal-hd{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:6px}
+.portal-hd h2{font:600 15.5px/1.4 var(--sf);margin:0;color:var(--ink)}
+.portal-tag{font-size:11.5px;color:var(--ac);background:#E6EFEA;padding:2px 10px;border-radius:99px;font-weight:600}
+.pbtns{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.pbtn{display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:10px;text-decoration:none;font-size:13.5px;font-weight:600;transition:opacity .15s,transform .15s;border:0;cursor:pointer;font-family:inherit}
+.pbtn:hover{opacity:.92;transform:translateY(-1px)}
+.pbtn.rag{background:var(--ac);color:#fff}
+.pbtn.etf{background:var(--ac2);color:#fff}
+.pbtn.course{background:#9E6240;color:#fff}
+.pbtn.nb{background:#EFECE3;color:var(--ink);border:1px solid var(--ln)}
+.gcfg{margin-top:10px;padding-top:8px;border-top:1px dashed var(--ln);font-size:12.5px;color:var(--sub)}
+.gcfg summary{cursor:pointer;font-weight:600;color:var(--sub);user-select:none}
+.gcfg-row{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:8px}
+.gcfg-row input{flex:1;min-width:210px;padding:6px 10px;border-radius:8px;border:1px solid var(--ln);background:#fff;font:inherit;font-size:13px;color:var(--ink)}
+.gcfg-row button,.gcfg-row a{padding:6px 11px;border-radius:8px;font-size:12.5px;font-weight:600;text-decoration:none;cursor:pointer;border:1px solid var(--ln);background:#EFECE3;color:var(--ink);font-family:inherit}
+.gcfg-row button.pri{background:var(--ac);border-color:var(--ac);color:#fff}
+.nav-tabs{display:flex;gap:8px;margin:0 0 14px;flex-wrap:wrap}
+.ntab{flex:1;min-width:160px;border:1.5px solid var(--ln);background:var(--card);color:var(--ink);border-radius:12px;padding:10px 14px;font:600 14.5px/1.3 inherit;cursor:pointer;transition:all .15s;text-align:center}
+.ntab:hover{border-color:var(--ac);color:var(--ac)}
+.ntab.on{background:var(--ac);border-color:var(--ac);color:#fff;box-shadow:0 3px 10px rgba(45,74,62,.2)}
+.hidden{display:none!important}
+.bar-card{background:var(--card);border:1px solid var(--ln);border-radius:14px;padding:12px 15px;margin-bottom:14px}
+#ia{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center}#dc{display:flex;flex-wrap:wrap;gap:5px;align-items:center;width:100%}
+.thl{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:13.5px;width:100%}.thl input{flex:1;min-width:130px;max-width:220px;accent-color:var(--ac)}
+.qths{display:inline-flex;gap:4px;margin-left:auto}
+.qth{border:1px solid var(--ln);background:#F3EFE6;color:var(--ink);border-radius:99px;padding:2px 10px;font:600 12px inherit;cursor:pointer}
+.qth:hover{border-color:var(--ac);color:var(--ac)}
+.qth.on{background:var(--ac);border-color:var(--ac);color:#fff}
+details.set{background:var(--card);border:1px solid var(--ln);border-radius:12px;padding:10px 14px;margin-top:12px}
+details.set summary{cursor:pointer;font-weight:600;color:var(--ink);font-size:13.5px}
+.ctl{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:10px}
+.ctl select{font:inherit;font-size:13.5px;padding:6px 10px;border-radius:8px;border:1px solid var(--ln);background:#fff;max-width:100%}
 .note{color:var(--sub);font-size:12.5px;margin:8px 0 0}
-#rep{background:#fff;border:1px solid var(--ln);border-radius:16px;padding:20px 16px;box-shadow:0 6px 24px rgba(34,49,63,.06)}
-#rep h2{font:600 19px/1.4 var(--sf);margin:0 0 10px}
+#rep{background:var(--card);border:1px solid var(--ln);border-radius:16px;padding:18px 16px;box-shadow:0 6px 20px rgba(31,30,27,.05)}
+#rep h2{font:600 18.5px/1.4 var(--sf);margin:0 0 10px}
 .warn{background:#FFF4E2;color:#8A5A00;border-radius:10px;padding:8px 12px;font-size:13.5px;margin:0 0 10px}
-.cnt{font-size:13.5px;color:var(--sub);margin:0 0 6px}
+.cnt{font-size:13px;color:var(--sub);margin:0 0 6px}
 .tw{overflow-x:auto}
 table{width:100%;border-collapse:collapse;font-size:13.5px;min-width:480px}
 th{font-weight:600;color:var(--sub);font-size:12px;text-align:left;border-bottom:2px solid var(--ink);padding:6px 4px}
 td{padding:9px 4px;border-bottom:1px solid var(--ln);vertical-align:middle}
-tbody tr{cursor:pointer}tbody tr:hover,tbody tr:focus{background:#F1F7FB;outline:none}
+#rep tbody tr{cursor:pointer}#rep tbody tr:hover,#rep tbody tr:focus{background:#F1F5F2;outline:none}
 .u{color:var(--up);font-weight:600}.d{color:var(--dn);font-weight:600}
-.st{color:#E0A100;letter-spacing:1px;white-space:nowrap}.st.ns{color:#8A94A0;font-size:12px;letter-spacing:0}
-.cv{font-size:12px;color:var(--sub);margin:8px 0 14px}
-.tip{font-size:12px;color:var(--ac);margin:0 0 12px}
-blockquote{margin:0 0 14px;padding:12px 16px;border-left:4px solid var(--ac);background:#F5F9FC;border-radius:0 12px 12px 0;font:15px/1.9 var(--sf)}
+.st{color:#D4930A;letter-spacing:1px;white-space:nowrap}.st.ns{color:#8A94A0;font-size:12px;letter-spacing:0}
+.cv{font-size:12px;color:var(--sub);margin:8px 0 12px}
+.tip{font-size:12.5px;color:var(--ac);font-weight:600;margin:0 0 10px}
+blockquote{margin:0 0 12px;padding:11px 15px;border-left:4px solid var(--ac);background:#F3F6F4;border-radius:0 12px 12px 0;font:14.5px/1.85 var(--sf)}
 blockquote small{display:block;font:600 12px system-ui,sans-serif;color:var(--ac);margin-bottom:4px}
-.end{margin:0;font-weight:600}
-.zero{font:600 22px var(--sf);text-align:center;padding:26px 0;color:var(--fl)}
-.fine{font-size:11.5px;color:var(--sub);margin:12px 0 0}
-#ov{position:fixed;inset:0;background:rgba(34,49,63,.4);opacity:0;pointer-events:none;transition:opacity .25s}
-#pn{position:fixed;left:0;right:0;bottom:0;max-height:88vh;overflow-y:auto;background:#fff;border-radius:20px 20px 0 0;padding:18px 18px 28px;transform:translateY(105%);transition:transform .3s;box-shadow:0 -8px 30px rgba(0,0,0,.15)}
+.end{margin:0;font-weight:600;font-size:13.5px}
+.zero{font:600 20px var(--sf);text-align:center;padding:22px 0 14px;color:var(--fl)}
+.fine{font-size:11.5px;color:var(--sub);margin:10px 0 0}
+#ov{position:fixed;inset:0;background:rgba(31,30,27,.42);opacity:0;pointer-events:none;transition:opacity .25s;z-index:20}
+#pn{position:fixed;left:0;right:0;bottom:0;max-height:88vh;overflow-y:auto;background:var(--card);border-radius:20px 20px 0 0;padding:18px 18px 28px;transform:translateY(105%);transition:transform .3s;box-shadow:0 -8px 30px rgba(0,0,0,.16);z-index:21}
 body.op #ov{opacity:1;pointer-events:auto}body.op #pn{transform:none}
 #pn h3{font:600 20px var(--sf);margin:0 0 4px;padding-right:40px}
-#x{position:absolute;top:12px;right:14px;border:0;background:#EEF2F5;border-radius:50%;width:32px;height:32px;font-size:18px;cursor:pointer;color:var(--ink)}
+#x{position:absolute;top:12px;right:14px;border:0;background:#EAE5D9;border-radius:50%;width:32px;height:32px;font-size:18px;cursor:pointer;color:var(--ink)}
 .bar{display:grid;grid-template-columns:96px 1fr 56px;gap:8px;align-items:center;font-size:13px;margin:6px 0}
-.bar div{height:12px;background:#EEF2F5;border-radius:6px;overflow:hidden}.bar i{display:block;height:100%}
+.bar div{height:12px;background:#EAE5D9;border-radius:6px;overflow:hidden}.bar i{display:block;height:100%}
 .bar b{text-align:right}
 .ch{margin-top:14px}.ch h4{margin:0 0 2px;font-size:13px;color:var(--sub);font-weight:600}
-#ia{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;margin:12px 0 4px}#dc{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
-.thl{font-size:14px;white-space:nowrap}.thl input{width:150px}
-.tabs{display:flex;gap:6px;margin:4px 0 6px}.tb{border:1px solid var(--ln);background:#fff;border-radius:99px;padding:3px 16px;font:inherit;font-size:13px;cursor:pointer;color:var(--sub)}.tb.on{background:var(--ac);border-color:var(--ac);color:#fff}
-table.mini{min-width:0;font-size:13px}.mini td+td,.mini th+th{text-align:right}
+.tabs{display:flex;gap:6px;margin:4px 0 6px}.tb{border:1px solid var(--ln);background:#fff;border-radius:99px;padding:3px 12px;font:inherit;font-size:12.5px;cursor:pointer;color:var(--sub)}.tb.on{background:var(--ac);border-color:var(--ac);color:#fff}
+table.mini{min-width:420px;font-size:13px}.mini td+td,.mini th+th{text-align:right}
 .dtw{position:relative;display:inline-block;color:var(--ac);border-bottom:2px dashed var(--ac);cursor:pointer}.dti{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
-.dtx{border:0;background:#EEF2F5;border-radius:50%;width:20px;height:20px;font-size:13px;line-height:1;margin-left:6px;cursor:pointer;vertical-align:middle;color:var(--ink)}
+.dtx{border:0;background:#EAE5D9;border-radius:50%;width:20px;height:20px;font-size:13px;line-height:1;margin-left:6px;cursor:pointer;vertical-align:middle;color:var(--ink)}
 .rd{margin:2px 0 4px;font-size:14px;font-weight:600}svg[data-c]{touch-action:pan-y;cursor:crosshair}
-.portal{background:#fff;border:1px solid var(--ln);border-left:4px solid var(--ac);border-radius:14px;padding:14px 16px;margin-bottom:16px;box-shadow:0 4px 16px rgba(34,49,63,.04)}
-.portal-hd{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:6px;margin-bottom:8px}
-.portal-hd h2{font:600 16px/1.4 var(--sf);margin:0;color:var(--ink)}
-.portal-tag{font-size:11.5px;color:#2E6D9C;background:#E8F1F8;padding:2px 9px;border-radius:99px;font-weight:600}
-.pbtns{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
-.pbtn{display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:10px;text-decoration:none;font-size:13.5px;font-weight:600;transition:opacity .15s,transform .15s}
-.pbtn:hover{opacity:.9;transform:translateY(-1px)}
-.pbtn.rag{background:var(--ac);color:#fff}
-.pbtn.etf{background:#2D6A4F;color:#fff}
-.pbtn.nb{background:#EEF3F7;color:var(--ink);border:1px solid var(--ln)}
-.sl-box{background:#fff;border:1px solid var(--ln);border-radius:14px;padding:16px;margin-top:16px}
-.sl-box h2{font:600 17px/1.4 var(--sf);margin:0 0 10px;padding-bottom:8px;border-bottom:2px solid var(--ln)}
-.sl-box h3{font-size:13.5px;color:var(--ac);margin:12px 0 6px}
-.sl-box ul{margin:0;padding-left:18px;font-size:13px;color:var(--ink);line-height:1.75}
-.sl-box li{margin-bottom:4px}
-.nav-tabs{display:flex;gap:8px;margin:0 0 16px;border-bottom:2px solid var(--ln);padding-bottom:10px;flex-wrap:wrap}
-.ntab{border:1.5px solid var(--ln);background:#fff;color:var(--ink);border-radius:10px;padding:9px 16px;font:600 14px/1.3 inherit;cursor:pointer;transition:all .15s}
-.ntab:hover{border-color:var(--ac);color:var(--ac);background:#F3F8FC}
-.ntab.on{background:var(--ac);border-color:var(--ac);color:#fff;box-shadow:0 3px 10px rgba(74,144,194,.24)}
-.hidden{display:none!important}
-.demo-banner{background:#FFF8EB;border:1px solid #F0D9A8;border-left:4px solid #C88A1E;border-radius:12px;padding:12px 15px;margin-bottom:14px;font-size:13px;color:#5B410B;line-height:1.7}
+.sl-box{background:var(--card);border:1px solid var(--ln);border-radius:14px;padding:12px 15px;margin-top:16px}
+.sl-sum{font-size:12.5px;color:var(--sub);margin:0 0 6px;line-height:1.65}
+.sl-box details summary{cursor:pointer;font-size:13px;font-weight:600;color:var(--ac)}
+.sl-box h3{font-size:13px;color:var(--ac);margin:10px 0 4px}
+.sl-box ul{margin:0;padding-left:18px;font-size:12.5px;color:var(--ink);line-height:1.7}
+.sl-box li{margin-bottom:3px}
+.demo-banner{background:#FFF8EB;border:1px solid #EBD5A7;border-left:4px solid #C88A1E;border-radius:12px;padding:11px 14px;margin-bottom:12px;font-size:13px;color:#5B410B;line-height:1.65}
 .demo-banner strong{color:#3F2B00}
-.demo-flt{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
-.demo-sec-title{font:600 16px/1.4 var(--sf);margin:16px 0 10px;color:var(--ink);padding-left:10px;border-left:4px solid var(--ac)}
-.demo-sec-title.etf{border-left-color:#2D6A4F}
-.demo-card{background:#fff;border:1px solid var(--ln);border-radius:14px;padding:15px 16px;margin-bottom:12px;box-shadow:0 3px 12px rgba(34,49,63,.04)}
-.demo-meta{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:8px;font-size:12px;color:var(--sub)}
-.demo-id{background:#E8F1F8;color:#2E6D9C;padding:2px 8px;border-radius:99px;font-weight:700}
-.demo-id.etf{background:#E6F4EC;color:#23583F}
-.demo-q{font:600 15px/1.55 var(--sf);color:var(--ink);margin:0 0 8px}
-.demo-ans{background:#F8FAFC;border:1px solid #E6ECF1;border-radius:10px;padding:11px 13px;font-size:13.5px;line-height:1.75;color:var(--ink)}
+.demo-flt{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.demo-sec-title{font:600 15.5px/1.4 var(--sf);margin:14px 0 8px;color:var(--ink);padding-left:10px;border-left:4px solid var(--ac)}
+.demo-sec-title.etf{border-left-color:var(--ac2)}
+.demo-card{background:var(--card);border:1px solid var(--ln);border-radius:14px;padding:14px 15px;margin-bottom:11px;box-shadow:0 3px 10px rgba(31,30,27,.03)}
+.demo-meta{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:7px;font-size:12px;color:var(--sub)}
+.demo-id{background:#E6EFEA;color:var(--ac);padding:2px 8px;border-radius:99px;font-weight:700}
+.demo-id.etf{background:#E5EFF7;color:var(--ac2)}
+.demo-q{font:600 15px/1.5 var(--sf);color:var(--ink);margin:0 0 8px}
+.demo-ans{background:#F8F6F0;border:1px solid var(--ln);border-radius:10px;padding:10px 13px;font-size:13.5px;line-height:1.7;color:var(--ink)}
 .demo-ans p{margin:0 0 4px}.demo-ans p:last-child{margin-bottom:0}
-.demo-cite{margin-top:9px;padding-top:8px;border-top:1px dashed var(--ln);font-size:12.5px;color:#2E6D9C;font-weight:600}
-.demo-det{margin-top:9px;background:#F5F7F9;border:1px solid var(--ln);border-radius:8px;padding:6px 10px;font-size:12.5px}
+.demo-cite{margin-top:8px;padding-top:7px;border-top:1px dashed var(--ln);font-size:12.5px;color:var(--ac);font-weight:600}
+.demo-det{margin-top:8px;background:#F3F0E8;border:1px solid var(--ln);border-radius:8px;padding:6px 10px;font-size:12.5px}
 .demo-det summary{cursor:pointer;font-weight:600;color:var(--ink)}
 .demo-det pre{margin:8px 0 2px;padding:10px;background:#fff;border:1px solid var(--ln);border-radius:6px;overflow-x:auto;font-size:12px;line-height:1.5;color:var(--ink)}
-.pbtn.demo{background:#FFF4E2;color:#7A4E00;border:1px solid #EBD09B;cursor:pointer;font-family:inherit}
-@media(max-width:620px){table{min-width:0}thead{display:none}table,tbody{display:block}
-tbody tr{display:grid;grid-template-columns:26px 1fr auto;gap:3px 8px;padding:10px 2px;border-bottom:1px solid var(--ln)}
-td{border:0;padding:0}td:nth-child(2){font-size:15px}td:nth-child(3){grid-column:2/4}td:nth-child(4){grid-column:2}td:nth-child(5){grid-column:3;text-align:right}
-td[data-label]::before{content:attr(data-label) "　";color:var(--sub);font-size:11.5px}td.st{grid-column:3;grid-row:1;text-align:right}}
-@media(min-width:900px){#pn{left:auto;top:0;width:420px;max-height:none;border-radius:0;transform:translateX(105%)}.mast h1{font-size:56px}}
+@media(max-width:620px){#rep table{min-width:0}#rep thead{display:none}#rep table,#rep tbody{display:block}
+#rep tbody tr{display:grid;grid-template-columns:26px 1fr auto;gap:3px 8px;padding:10px 2px;border-bottom:1px solid var(--ln)}
+#rep td{border:0;padding:0}#rep td:nth-child(2){font-size:15px}#rep td:nth-child(3){grid-column:2/4}#rep td:nth-child(4){grid-column:2}#rep td:nth-child(5){grid-column:3;text-align:right}
+#rep td[data-label]::before{content:attr(data-label) "　";color:var(--sub);font-size:11.5px}#rep td.st{grid-column:3;grid-row:1;text-align:right}}
+@media(min-width:900px){#pn{left:auto;top:0;width:430px;max-height:none;border-radius:0;transform:translateX(105%)}.mast h1{font-size:38px}}
 </style>
 </head>
 <body>
 <div class="w">
-<header class="mast"><h1>盤後快訊</h1><p>台股投資研究助理（tw-invest-assistant）：純前端 5 年重訓預測速報，整合法說會 RAG 與 ETF 試算 Agent。</p><span class="pill" id="dt">日期未提供</span><span class="pill" id="na">模擬數據</span><span class="pill">純前端・無 API 金鑰</span></header>
-<section class="portal" aria-label="AI 互動模組入口（全站固定顯示）">
-<div class="portal-hd"><h2>AI 互動查證與試算入口（Gradio 4 分頁互動應用）</h2><span class="portal-tag" id="gstatus">連線模式載入中</span></div>
-<p class="note" style="margin:0">本頁為純前端靜態主站（不含任何 API 金鑰）；欲即時互動查詢「法說會 RAG」與「ETF 試算（含名詞手冊與助教專區）」，請點下方按鈕另開 Colab Gradio 介面（本機亦可執行 <code>python app.py</code>）。Colab 離線時，可切換下方「分頁 2｜示範結果」檢視預先算好的展示。</p>
+<header class="mast">
+<div class="mast-top"><h1>台股投資研究助理</h1><div><span class="pill" id="dt">日期未提供</span><span class="pill" id="na">真實數據</span><span class="pill">純前端・無金鑰</span></div></div>
+<p>台灣 50 盤後預測速報 × 2026 Q3 法說會查證 × 20 檔 ETF 試算</p>
+</header>
+<section class="portal" aria-label="互動版 A3 入口">
+<div class="portal-hd"><h2>✨ 開啟互動版研究助理（法說會 RAG × ETF 試算 × 課程脈絡）</h2><span class="portal-tag" id="gstatus">Colab 啟動模式</span></div>
 <div class="pbtns">
-<a class="pbtn rag" id="btn-rag" href="https://colab.research.google.com/github/huitinghsueh45-lab/TAICA_1151_Finnal/blob/main/notebooks/FINAL_tw_invest_gradio.ipynb" target="_blank" rel="noopener noreferrer">📄 法說會 RAG 查證（2026 Q3）</a>
-<a class="pbtn etf" id="btn-etf" href="https://colab.research.google.com/github/huitinghsueh45-lab/TAICA_1151_Finnal/blob/main/notebooks/FINAL_tw_invest_gradio.ipynb" target="_blank" rel="noopener noreferrer">🧮 ETF 試算 Agent（20 檔白名單）</a>
-<a class="pbtn nb" id="btn-colab" href="https://colab.research.google.com/github/huitinghsueh45-lab/TAICA_1151_Finnal/blob/main/notebooks/FINAL_tw_invest_gradio.ipynb" target="_blank" rel="noopener noreferrer">🚀 Colab 啟動筆記本（FINAL_tw_invest_gradio）</a>
+<a class="pbtn rag" id="btn-rag" href="https://colab.research.google.com/github/huitinghsueh45-lab/TAICA_1151_Finnal/blob/main/notebooks/FINAL_tw_invest_gradio.ipynb" target="_blank" rel="noopener noreferrer">📄 法說會 RAG 查證</a>
+<a class="pbtn etf" id="btn-etf" href="https://colab.research.google.com/github/huitinghsueh45-lab/TAICA_1151_Finnal/blob/main/notebooks/FINAL_tw_invest_gradio.ipynb" target="_blank" rel="noopener noreferrer">🧮 ETF 試算（20 檔）</a>
+<a class="pbtn course" id="btn-course" href="https://colab.research.google.com/github/huitinghsueh45-lab/TAICA_1151_Finnal/blob/main/notebooks/FINAL_tw_invest_gradio.ipynb" target="_blank" rel="noopener noreferrer">📚 課程脈絡與名詞手冊</a>
 </div>
+<details class="gcfg">
+<summary>⚙ 已有 Gradio 即時網址？點此貼上直連（或直接開啟 Colab 筆記本）</summary>
+<div class="gcfg-row">
+<input type="url" id="gurl-in" placeholder="貼上 https://xxxx.gradio.live 或 http://127.0.0.1:7860">
+<button type="button" class="pri" id="gurl-save">套用直連</button>
+<button type="button" id="gurl-reset">還原 Colab</button>
+<a id="btn-colab" href="https://colab.research.google.com/github/huitinghsueh45-lab/TAICA_1151_Finnal/blob/main/notebooks/FINAL_tw_invest_gradio.ipynb" target="_blank" rel="noopener noreferrer">🚀 開啟 Colab 筆記本</a>
+</div>
+</details>
 </section>
 <nav class="nav-tabs" role="tablist" aria-label="主頁籤切換">
-<button class="ntab on" id="tab-main" role="tab" aria-selected="true" data-view="main">分頁 1｜📊 盤後快訊與 5 年預測（模組一）</button>
-<button class="ntab" id="tab-demo" role="tab" aria-selected="false" data-view="demo">分頁 2｜🎬 示範結果：3 組 RAG ＋ 3 組 ETF（離線保底）</button>
+<button class="ntab on" id="tab-main" role="tab" aria-selected="true" data-view="main">📊 盤後快訊（5 年預測）</button>
+<button class="ntab" id="tab-demo" role="tab" aria-selected="false" data-view="demo">🎬 離線示範（RAG ＋ ETF）</button>
 </nav>
 <div id="view-main">
-<details class="set" open><summary>設定：情境與門檻</summary>
-<div class="ctl">
-<label>情境 <select id="sc"><option value="R">真實數據（台灣 50，模型實際輸出）</option><option value="A">情境 A：超過 5 檔</option><option value="B">情境 B：只有 2 檔</option><option value="C">情境 C：0 檔加資料異常</option></select></label>
-
+<section class="bar-card" aria-label="日期與門檻快選">
+<div id="ia">
+<div id="dc"></div>
+<label class="thl"><span>上漲機率門檻</span><input type="range" id="th" min="50" max="90" step="1" value="70" aria-label="上漲訊號機率門檻"><b id="tv">70%</b><span class="qths" aria-label="常用門檻快選"><button type="button" class="qth" data-th="50">50%</button><button type="button" class="qth" data-th="60">60%</button><button type="button" class="qth on" data-th="70">70%</button></span></label>
 </div>
-<div id="ia"><div id="dc"></div><label class="thl">門檻 <input type="range" id="th" min="50" max="90" step="1" value="70" aria-label="上漲訊號機率門檻"> <b id="tv">70%</b></label><p class="note" style="flex-basis:100%;margin:0">預設 70% 是個人設定的初步測試門檻，非驗證勝率；低於 70% 時，清單改稱「自訂門檻觀察股」。</p></div>
-<p class="note">情境用來測試 W4 的各種例外規則（超過 5 檔、2 檔、0 檔、資料異常）；在模擬情境中，點報告標題的日期可自行選擇日期。</p></details>
+</section>
 <main id="rep"></main>
 <p class="note" id="hint"></p>
-<details class="set" style="margin-top:16px" open><summary>模型驗證報告與限制（5 年重訓 vs W5 比較）</summary>
+<details class="set" id="ver-det"><summary id="ver-sum">📊 展開「模型驗證報告與 W5 比較」（驗證準確率 47.7%｜log-loss 0.9382）</summary>
 <div id="mi"></div></details>
+<details class="set"><summary>🧪 進階：切換模擬測試情境（目前：真實數據）</summary>
+<div class="ctl">
+<label>情境 <select id="sc"><option value="R">真實數據（台灣 50，模型實際輸出）</option><option value="A">情境 A：超過 5 檔</option><option value="B">情境 B：只有 2 檔</option><option value="C">情境 C：0 檔加資料異常</option></select></label>
+</div>
+</details>
 </div>
 <section id="view-demo" class="hidden" aria-label="預先算好的靜態示範結果">
-<div class="demo-banner" id="demo-notice">載入靜態示範資料中…</div>
+<div class="demo-banner" id="demo-notice">載入離線示範資料中…</div>
 <div class="demo-flt" role="group" aria-label="示範類型篩選">
 <button class="tb on" data-df="all">全部顯示（6 組）</button>
-<button class="tb" data-df="rag">📄 法說會 RAG 問答（3 組）</button>
-<button class="tb" data-df="etf">🧮 ETF 試算 Agent（3 組）</button>
+<button class="tb" data-df="rag">📄 法說會 RAG（3 組）</button>
+<button class="tb" data-df="etf">🧮 ETF 試算（3 組）</button>
 </div>
 <div id="demo-list"></div>
-<div style="margin-top:12px"><button class="pbtn nb" id="btn-back-main" type="button" style="cursor:pointer;font-family:inherit">← 返回「分頁 1｜盤後快訊與 5 年預測」</button></div>
+<div style="margin-top:12px"><button class="pbtn nb" id="btn-back-main" type="button">← 返回「盤後快訊」</button></div>
 </section>
 <section class="sl-box" id="sources-limits" aria-label="資料來源與限制">
-<h2>資料來源與系統限制</h2>
-<h3>一、三大模組資料來源</h3>
+<p class="sl-sum"><b>資料來源</b>：FinMind 台股公開資料、2026 Q3 法說會 PDF（4 家 14 份）、20 檔白名單 ETF。完整課程脈絡與助教驗收請見上方「📚 課程脈絡與名詞手冊」。<b>僅供課程作業，非投資建議。</b></p>
+<details>
+<summary>ℹ 展開完整「資料來源與系統限制」</summary>
+<h3>一、資料來源</h3>
 <ul>
-<li><b>模組一｜5 年重訓 Softmax 預測與盤後速報</b>：FinMind 公開台股資料（台灣證交所日價量 <code>TaiwanStockPrice</code>、三大法人 <code>TaiwanStockInstitutionalInvestorsBuySell</code>、融資融券 <code>TaiwanStockMarginPurchaseShortSale</code>），涵蓋台灣 50 候選成分股 50 檔（2021-10-07 ～ 2026-12-10）。</li>
-<li><b>模組二｜2026 Q3 法說會 RAG 查證</b>：公開資訊觀測站（MOPS）與公司投資人關係官網之 2026 Q3 法說會與財報 PDF，共收錄 2330 台積電、2454 聯發科、3231 緯創及加分 6669 緯穎 14 份文件（460 切塊，EmbeddingGemma + FAISS）。</li>
-<li><b>模組三｜ETF 試算白名單 Agent</b>：各投信公開說明書與公開資訊整理之 20 檔白名單 ETF（10 檔被動式＋10 檔主動式，規格基準日 2026/10/27），歷史含息還原報酬參考由 FinMind 免費資料集自動計算。</li>
+<li><b>盤後預測</b>：FinMind 公開台股價量、三大法人與融資融券（台灣 50 候選股 50 檔，2021-10-07 ～ 2026-12-10）。</li>
+<li><b>法說會 RAG</b>：MOPS 與公司 IR 之 2026 Q3 法說會／財報 PDF（2330、2454、3231、6669 共 14 份，460 切塊）。</li>
+<li><b>ETF 試算</b>：20 檔白名單 ETF（10 檔被動＋10 檔主動，基準日 2026/10/27），含息歷史報酬由 FinMind 免費資料集計算。</li>
 </ul>
 <h3>二、系統限制與安全聲明</h3>
 <ul>
-<li><b>預測模組限制</b>：5 年重訓驗證準確率（47.66%）僅略高於驗證期多數類基準（40.88%）；正則化參數 C 依驗證期挑選偏樂觀；驗證期僅約 1 年；以現行台灣 50 候選股回溯具倖存者偏差。</li>
-<li><b>法說會 RAG 限制</b>：僅依已建索引之 4 家公司 14 份 PDF 作答並附頁碼出處，資料不足固定答「文件中沒提到」；中英混合語料（如聯發科）於中文提問時可能偏好同語言文件。</li>
-<li><b>ETF 試算 Agent 限制</b>：單工具執行、無對話記憶、報酬率與殖利率為固定假設、不預測未來績效、不提供買賣建議；所有計算由 Python 白名單驗證執行，禁止 <code>eval</code>／<code>exec</code>。</li>
-<li><b>純前端與金鑰安全</b>：本 GitHub Pages 主網頁完全為純前端靜態頁面，<b>不含任何 API 金鑰</b>；互動式 RAG 與 ETF 試算於 Colab Gradio 執行（金鑰由 Colab Secrets <code>Groq</code> 載入），Colab 離線時公開連結會暫時失效。</li>
-<li><b>免責聲明</b>：本專案為生成式 AI 課程期末作品（未改動前期作業），<b>僅供課程作業，非投資建議。</b></li>
+<li><b>預測模型限制</b>：驗證準確率（47.66%）略高於多數類基準（40.88%）；驗證期約 1 年；具倖存者偏差與線性模型限制。</li>
+<li><b>RAG 與 ETF 限制</b>：RAG 僅依已建索引作答並附頁碼（查無資料答「文件中沒提到」）；ETF 試算採固定假設、單工具無記憶、Python 白名單驗證（禁止 <code>eval</code>／<code>exec</code>），不預測績效、不提供買賣建議。</li>
+<li><b>純前端無金鑰</b>：本靜態頁不含任何 API 金鑰；互動功能於 Colab／Gradio 執行，離線時可瀏覽「離線示範」頁籤。</li>
 </ul>
+</details>
 </section>
 </div>
 <div id="ov"></div>
@@ -180,22 +208,22 @@ function td(k){if(!DT)return null;const d=new Date(DT+'T00:00:00');let c=0;while
 const dl=(k,s)=>{const d=rl()?new Date(RD.dates[RD.dates.length-1-DAYO-k]+'T00:00:00'):td(k);if(!d)return k?`前${k}日`:'當日';const m=(d.getMonth()+1)+'/'+d.getDate();return s?m:m+'（'+'日一二三四五六'[d.getDay()]+'）'};
 const dth=()=>rl()?`<span>${sel().replace(/-/g,'/')}</span>`:`<span class="dtw"><span>${DT?DT.replace(/-/g,'/'):'日期未提供'}</span><input type="date" class="dti" value="${DT}" aria-label="選擇日期" title="點選可調整日期"></span>${DT?'<button class="dtx" aria-label="清除日期" title="清除日期">×</button>':''}`;
 function chips(){const b=$('#dc');if(!rl()||NDAY()<2){b.innerHTML='';return}
-b.innerHTML='<span class="note" style="margin:0 6px 0 0">推薦日期</span>'+RD.rdays.map((d,j)=>`<button class="tb${j===SELJ?' on':''}" data-j="${j}">${d.slice(5).replace('-','/')}</button>`).join('')}
+b.innerHTML='<span class="note" style="margin:0 4px 0 0;font-weight:600">交易日期</span>'+RD.rdays.map((d,j)=>`<button class="tb${j===SELJ?' on':''}" data-j="${j}">${d.slice(5).replace('-','/')}</button>`).join('')}
 function info(){const m=RD.metrics,M=RD.model,pc=v=>(v*100).toFixed(1)+'%',t7=m.thresholds[m.thresholds.length-1],w5=m.w5,cm=m.confusion_matrix,CL=['上漲','盤整','下跌'];
-let h=`<p class="note">資料狀態：${SRC}；最新資料日期 ${RD.asof}${RD.updated?`；最後更新 ${RD.updated}`:''}${RD.rdays?`；保留最近 ${RD.rdays.length} 個交易日，可在報告上方選擇日期`:''}。</p>`
-+`<p class="note"><b>模型</b>：台灣 50 候選成分股 ${m.stocks} 檔，資料 ${m.start} ～ ${m.end}；輸入為連續 20 個交易日 × 8 項特徵，標籤以未來 5 個交易日收盤價判斷（最高漲幅 &gt; +3% 為上漲，最大跌幅超過 −3% 為下跌，其餘為盤整，跨日雙觸及時先觸及者優先）。多類別 Softmax 迴歸（正則化參數 C = ${M.C}，W5 文件中稱 λ，C 越小懲罰越強），權重內嵌於本頁由瀏覽器即時計算；與 Python 輸出的最大差異 ${maxDiff.toFixed(1)} 個百分點（原始機率誤差 &lt; 1e-6）。</p>`
-+`<p class="note"><b>切分與核心指標</b>：總樣本 ${m.samples.toLocaleString()} 筆（訓練 ${m.train.toLocaleString()} 筆［${m.train_start||m.start}～${m.train_end||''}］、空白 ${m.gap!=null?m.gap.toLocaleString():0} 筆［${m.gap_days||10} 交易日防洩漏］、驗證 ${m.val.toLocaleString()} 筆［${m.val_start||''}～${m.val_end||m.end}，約 1 年］）。驗證準確率 <b>${pc(m.acc)}</b>（驗證期多數類基準 ${pc(m.acc_base)}）；驗證 log-loss <b>${m.logloss.toFixed(4)}</b>（訓練先驗基準 ${m.logloss_base?m.logloss_base.toFixed(4):'—'}，均勻猜測 ${m.logloss_uniform?m.logloss_uniform.toFixed(4):'1.0986'}）。</p>`;
+const vs=$('#ver-sum');if(vs)vs.textContent=`📊 展開「模型驗證報告與 W5 比較」（驗證準確率 ${pc(m.acc)}｜log-loss ${m.logloss.toFixed(4)}）`;
+let h=`<p class="note">資料狀態：${SRC}；最新資料日期 ${RD.asof}${RD.updated?`；最後更新 ${RD.updated}`:''}。</p>`
++`<p class="note"><b>模型與切分</b>：台灣 50 候選股 ${m.stocks} 檔（${m.start}～${m.end}，總樣本 ${m.samples.toLocaleString()} 筆；訓練 ${m.train.toLocaleString()}／防洩漏空白 ${m.gap!=null?m.gap.toLocaleString():0}／驗證 ${m.val.toLocaleString()}）。Softmax（C = ${M.C}），瀏覽器即時推論誤差 &lt; 1e-6（顯示差 ${maxDiff.toFixed(1)} 百分點）。驗證準確率 <b>${pc(m.acc)}</b>（多數類基準 ${pc(m.acc_base)}），log-loss <b>${m.logloss.toFixed(4)}</b>（基準 ${m.logloss_base?m.logloss_base.toFixed(4):'—'}）。</p>`;
 h+=`<h4 style="margin:12px 0 4px;font-size:13px;color:var(--sub)">P(上漲) 門檻命中率（驗證期上漲基準 ${pc(m.thresholds[0].base)}）</h4><div class="tw"><table class="mini"><thead><tr><th>P(上漲) ≥</th><th>驗證期筆數</th><th>實際上漲比例（基準）</th><th>備註</th></tr></thead><tbody>${m.thresholds.map(t=>{const low=t.n<30;return `<tr><td>${Math.round(t.th*100)}%</td><td>${t.n.toLocaleString()}</td><td>${t.hit==null?'—':pc(t.hit)}（${pc(t.base)}）</td><td>${low?'樣本太少，不下結論':(t.note||'—')}</td></tr>`}).join('')}</tbody></table></div>`;
 if(cm){h+=`<h4 style="margin:12px 0 4px;font-size:13px;color:var(--sub)">驗證期混淆矩陣（列＝實際類別，欄＝模型預測）</h4><div class="tw"><table class="mini"><thead><tr><th>實際＼預測</th><th>預測上漲</th><th>預測盤整</th><th>預測下跌</th><th>召回率</th></tr></thead><tbody>${cm.map((r,i)=>{const s=r[0]+r[1]+r[2];return `<tr><td>實際${CL[i]}</td><td>${r[0].toLocaleString()}</td><td>${r[1].toLocaleString()}</td><td>${r[2].toLocaleString()}</td><td>${s?pc(r[i]/s):'—'}</td></tr>`}).join('')}</tbody></table></div>`}
-if(w5){h+=`<h4 style="margin:12px 0 4px;font-size:13px;color:var(--sub)">與 W5 舊模型並列比較（兩者驗證期間與多數類基準不同）</h4><div class="tw"><table class="mini"><thead><tr><th>比較項目</th><th>W5 舊模型（1 年資料）</th><th>5 年重訓新模型</th></tr></thead><tbody>`
+if(w5){h+=`<h4 style="margin:12px 0 4px;font-size:13px;color:var(--sub)">與 W5 舊模型並列比較（兩者驗證期間與基準不同）</h4><div class="tw"><table class="mini"><thead><tr><th>比較項目</th><th>W5 舊模型（1 年）</th><th>5 年重訓新模型</th></tr></thead><tbody>`
 +`<tr><td>資料期間</td><td>${w5.start}～${w5.end}</td><td>${m.start}～${m.end}</td></tr>`
 +`<tr><td>樣本數（訓練／驗證）</td><td>${w5.samples.toLocaleString()}（${w5.train.toLocaleString()}／${w5.val.toLocaleString()}）</td><td>${m.samples.toLocaleString()}（${m.train.toLocaleString()}／${m.val.toLocaleString()}）</td></tr>`
 +`<tr><td>驗證期間</td><td>約 3 個月（3,000 筆）</td><td>約 1 年（${m.val_days||245} 交易日）</td></tr>`
 +`<tr><td>正則化參數 C（W5 稱 λ）</td><td>${w5.C}</td><td>${M.C}</td></tr>`
-+`<tr><td>驗證準確率（多數類基準）</td><td>${pc(w5.acc)}（${pc(w5.acc_base)}）</td><td><b>${pc(m.acc)}</b>（${pc(m.acc_base)}）</td></tr>`
++`<tr><td>驗證準確率（基準）</td><td>${pc(w5.acc)}（${pc(w5.acc_base)}）</td><td><b>${pc(m.acc)}</b>（${pc(m.acc_base)}）</td></tr>`
 +`<tr><td>驗證 log-loss（基準）</td><td>${w5.logloss.toFixed(4)}（${w5.logloss_base.toFixed(3)}）</td><td><b>${m.logloss.toFixed(4)}</b>（${m.logloss_base?m.logloss_base.toFixed(4):'—'}）</td></tr>`
 +`</tbody></table></div>`}
-h+=`<p class="note" style="margin-top:10px"><b>限制（誠實揭露）</b>：① 準確率（${pc(m.acc)}）僅略高於多數類基準（${pc(m.acc_base)}），屬線性基準模型；混淆矩陣顯示模型較擅長區分盤整與波動，高波動時難區分上漲或下跌，且 ≥70%（${t7.n} 筆）實際上漲比例 ${t7.hit==null?'—':pc(t7.hit)} 回落至基準附近${t7.n<30?'（樣本太少，不下結論）':''}。② 正則化參數 C（λ）係依驗證期 log-loss 挑選，成績略偏樂觀（且最佳值 ${M.C} 位於候選邊界）。③ 驗證期僅約 1 年（${m.val_days||245} 交易日），樣本間高度重疊，單一多空階段與訓練 4 年類別結構不同。④ 以現行台灣 50 候選成分股回溯 5 年，存在倖存者偏差。⑤ 5 日收盤標籤約 4.05% 屬跨日雙觸及（先觸及優先）；外資、投信佔比以股數佔成交量計算。<b>僅供課程作業，非投資建議。</b></p>`;
+h+=`<p class="note" style="margin-top:10px"><b>核心限制</b>：準確率（${pc(m.acc)}）略高於基準（${pc(m.acc_base)}），屬線性基準模型；≥70%（${t7.n} 筆）實際上漲比例 ${t7.hit==null?'—':pc(t7.hit)}${t7.n<30?'（樣本太少）':''}；具倖存者偏差與 1 年驗證期限制。完整課程說明請見上方「📚 課程脈絡與名詞手冊」。</p>`;
 $('#mi').innerHTML=h}
 function say(L,th){
 const n=L.length,t=L[0],lab=th<70?'自訂門檻觀察股':'高勝率突破觀察股';
@@ -235,7 +263,7 @@ cur.forEach((x,i)=>{const s=star(x.u);
 h+=`<tr data-i="${i}" tabindex="0"><td>${i+1}</td><td><b>${x.c}</b> ${x.n}</td><td data-label="上漲／盤整／下跌"><span class="u">${F(x.u)}</span> / ${F(x.f)} / <span class="d">${F(x.d)}</span></td><td data-label="上漲／下跌比">${x.d===0?'無下跌機率':(x.u/x.d).toFixed(1)}</td><td data-label="勝率優勢">${SG(x.u-x.d)} 百分點</td><td class="st${s?'':' ns'}">${s?'★'.repeat(s):'不計星'}</td></tr>`});
 h+=`</tbody></table></div><p class="cv">上漲／下跌比、勝率優勢、星等為換算指標，非機器人輸出${cur.some(x=>star(x.u)===0)?'；星等僅對上漲訊號機率 70% 以上計算，未達者標示「不計星」':''}</p><p class="tip">點選任一檔，查看個股明細</p><blockquote><small>白話重點</small>${say(cur,th)}</blockquote>`}
 h+=`<p class="end">入選股請自行再查：①法人動向 ②均線位置</p><p class="end">查完有共識的股票，可分享到群組</p><p class="fine">僅供課程作業，非投資建議。</p>`;
-$('#rep').innerHTML=h;$('#hint').textContent=N?'':'目前沒有股票達到門檻。可拖動上方的「門檻」滑桿，調低看看。';chips();closeP()}
+$('#rep').innerHTML=h;$('#hint').textContent=N?'':'目前門檻無符合標的，可點上方「50%」或「60%」快速查看名單。';document.querySelectorAll('.qth').forEach(b=>b.classList.toggle('on',+b.dataset.th===th));chips();closeP()}
 const SV=x=>`<svg viewBox="0 0 300 80" width="100%" style="background:#F7F9FB;border-radius:8px">${x}</svg>`;
 const P=(a,mn,mx,c)=>`<polyline fill="none" stroke="${c}" stroke-width="2" points="${a.map((v,i)=>(6+i*(288/(a.length-1))).toFixed(1)+','+(74-(v-mn)/(mx-mn||1)*68).toFixed(1)).join(' ')}"/>`;
 const PN={w:5,m:20,q:60};let ps=null;
@@ -272,18 +300,31 @@ $('#rep').addEventListener('click',e=>{const t=e.target;if(t.classList.contains(
 $('#rep').addEventListener('change',e=>{if(e.target.classList.contains('dti')){DT=e.target.value;render()}});
 $('#pb').addEventListener('pointermove',hv);$('#pb').addEventListener('pointerdown',hv);
 $('#dc').addEventListener('click',e=>{const b=e.target.closest('button[data-j]');if(b){SELJ=+b.dataset.j;render()}});
-// I1：Colab Gradio 公開連結設定（於 Colab 啟動 FINAL_tw_invest_gradio.ipynb 後，將 https://xxxx.gradio.live 貼於下方即可直連；留空時自動導向 Colab 筆記本）
+document.querySelectorAll('.qth').forEach(b=>b.addEventListener('click',()=>{$('#th').value=b.dataset.th;render()}));
+// I1＋A3：互動版 Gradio 連結設定（支援程式碼常數 GRADIO_LIVE_URL、網址參數 ?gradio=... 與頁面內即時貼上儲存；留空時自動導向 Colab 筆記本）
 const COLAB_NOTEBOOK_URL='https://colab.research.google.com/github/huitinghsueh45-lab/TAICA_1151_Finnal/blob/main/notebooks/FINAL_tw_invest_gradio.ipynb';
 const GRADIO_LIVE_URL='';
-(function initPortalLinks(){
-const live=(GRADIO_LIVE_URL||'').trim();
+const GURL_KEY='tw_invest_gradio_url';
+function getLiveGradioUrl(){
+let qp='';try{qp=(new URLSearchParams(location.search).get('gradio')||'').trim()}catch(_){}
+if(/^https?:\/\//i.test(qp))return qp;
+let saved='';try{saved=(localStorage.getItem(GURL_KEY)||'').trim()}catch(_){}
+if(/^https?:\/\//i.test(saved))return saved;
+const hard=(GRADIO_LIVE_URL||'').trim();
+return /^https?:\/\//i.test(hard)?hard:'';
+}
+function applyPortalLinks(){
+const live=getLiveGradioUrl();
 const target=live||COLAB_NOTEBOOK_URL;
-const bRag=$('#btn-rag'),bEtf=$('#btn-etf'),bColab=$('#btn-colab'),st=$('#gstatus');
-if(bRag)bRag.href=target;
-if(bEtf)bEtf.href=target;
-if(bColab)bColab.href=COLAB_NOTEBOOK_URL;
-if(st)st.textContent=live?'已連結 Gradio 公開介面':'Colab 筆記本啟動模式（執行後可填 *.gradio.live）';
-})();
+['#btn-rag','#btn-etf','#btn-course'].forEach(id=>{const el=$(id);if(el)el.href=target});
+const bColab=$('#btn-colab');if(bColab)bColab.href=COLAB_NOTEBOOK_URL;
+const st=$('#gstatus');if(st)st.textContent=live?'已直連 Gradio 互動站':'Colab 啟動模式';
+const inp=$('#gurl-in');if(inp&&!inp.value&&live)inp.value=live;
+}
+applyPortalLinks();
+const bSave=$('#gurl-save'),bReset=$('#gurl-reset');
+if(bSave)bSave.addEventListener('click',()=>{const v=($('#gurl-in').value||'').trim();if(!/^https?:\/\//i.test(v)){alert('請輸入 http:// 或 https:// 開頭的 Gradio 網址（例如 https://xxxx.gradio.live）');return}try{localStorage.setItem(GURL_KEY,v)}catch(_){}applyPortalLinks()});
+if(bReset)bReset.addEventListener('click',()=>{try{localStorage.removeItem(GURL_KEY)}catch(_){}const inp=$('#gurl-in');if(inp)inp.value='';applyPortalLinks()});
 // I2：靜態保底示範頁籤（讀取 static_demo/demo_results.json，並內嵌離線快照確保 file:// 與 Colab 斷線時皆正常顯示）
 let SD=null,DEMO_SRC='內嵌離線快照（備援）',DEMO_FLT='all';
 try{const sdEl=document.getElementById('sd');if(sdEl)SD=JSON.parse(sdEl.textContent)}catch(_){}
@@ -298,7 +339,7 @@ if(isDemo)renderDemo();
 function renderDemo(){
 const box=$('#demo-list'),nt=$('#demo-notice');
 if(!SD){nt.innerHTML='<strong>⚠ 尚未載入靜態示範資料</strong>（請確認 <code>static_demo/demo_results.json</code> 存在）。';box.innerHTML='';return}
-nt.innerHTML=`<strong>📌 預先算好的靜態示範結果（Colab 離線保底）</strong><br>${esc(SD.precomputed_notice)}<br><span style="font-size:12px;color:#7A5A1A">模型：<code>${esc(SD.model)}</code>｜資料來源：${esc(DEMO_SRC)}｜彙整時間：${esc(SD.generated_at)}｜<b>${esc(SD.disclaimer)}</b></span>`;
+nt.innerHTML=`<strong>📌 預先算好的靜態示範結果（Colab 離線保底）</strong>｜不呼叫外部 API，欲即時互動查詢請點上方開啟 A3 互動版。<br><span style="font-size:12px;color:#7A5A1A">來源：${esc(DEMO_SRC)}｜模型：<code>${esc(SD.model)}</code>｜彙整：${esc(SD.generated_at)}｜<b>${esc(SD.disclaimer)}</b></span>`;
 let h='';
 if(DEMO_FLT==='all'||DEMO_FLT==='rag'){
 h+='<h3 class="demo-sec-title">📄 模組二｜法說會 RAG 查證示範（3 組預先算好結果）</h3>';
