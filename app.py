@@ -38,6 +38,15 @@ else:
 
 import gradio as gr  # noqa: E402
 
+try:
+    import spaces  # type: ignore[import-not-found]  # Hugging Face ZeroGPU runtime
+
+    _zero_gpu = spaces.GPU
+except ImportError:
+
+    def _zero_gpu(fn: Any = None, **_kwargs: Any) -> Any:
+        return fn if fn is not None else (lambda f: f)
+
 from agent.agent import (  # noqa: E402
     DEFAULT_LLM_MODEL,
     DEFAULT_REASONING_EFFORT,
@@ -880,6 +889,16 @@ class AppServices:
             return err_md, f"錯誤類型：`{type(exc).__name__}`"
 
 
+_GLOBAL_SERVICES: AppServices | None = None
+
+
+@_zero_gpu(duration=60)
+def _hf_rag_answer(question: str) -> tuple[str, str]:
+    """模組層級 RAG 問答入口（相容 Hugging Face ZeroGPU `@spaces.GPU` 序列化規範）。"""
+    svc = _GLOBAL_SERVICES or AppServices()
+    return svc.answer_rag(question)
+
+
 def build_app(
     *,
     index_path: Path = DEFAULT_INDEX_DIR,
@@ -888,11 +907,13 @@ def build_app(
     services: AppServices | None = None,
 ) -> gr.Blocks:
     """建置文青雜誌風格之雙功能分頁＋獨立技術與名詞手冊 Gradio 介面。"""
+    global _GLOBAL_SERVICES
     svc = services or AppServices(
         index_path=index_path,
         model=model,
         etf_data_path=etf_data_path,
     )
+    _GLOBAL_SERVICES = svc
     user_guide_md = build_user_guide_markdown()
     etf_table_md = build_etf_reference_markdown(svc.etf_data_path)
     tech_guide_md = build_tech_guide_markdown(svc.model)
@@ -991,12 +1012,12 @@ def build_app(
                             rag_sources_out = gr.Markdown(value="尚未執行檢索。")
 
                 rag_submit.click(
-                    fn=svc.answer_rag,
+                    fn=_hf_rag_answer,
                     inputs=[rag_input],
                     outputs=[rag_answer_out, rag_sources_out],
                 )
                 rag_input.submit(
-                    fn=svc.answer_rag,
+                    fn=_hf_rag_answer,
                     inputs=[rag_input],
                     outputs=[rag_answer_out, rag_sources_out],
                 )
