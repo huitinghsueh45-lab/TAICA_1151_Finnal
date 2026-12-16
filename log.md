@@ -34,6 +34,11 @@
    - 更新：`index.html`（統一樣式為與 A3 呼應之暖紙墨綠文青雜誌風；上方常駐 A3 三大連結入口「法說會 RAG 查證」「ETF 試算（20 檔）」「課程脈絡與名詞手冊」，並新增免改程式碼之「貼上 Gradio 即時網址」直連設定與 `?gradio=` 支援；移除主畫面冗長課程說明，將「交易日期」與「門檻滑桿＋50%/60%/70% 快捷按鈕」置於最前方，把「模型驗證報告與 W5 比較」、「模擬測試情境 A/B/C」與「資料來源與系統限制」改為俐落預設收合卡，並修正窄螢幕 `<=620px` 報告表頭隱藏問題）。
    - 更新：`app.py`（將主網頁移除之 Week4 模擬情境 A/B/C 說明、Week5 5 年重訓脈絡與 I1/I2 雙站保底架構整合驗收紀錄，統一收整進 `04｜課程脈絡與助教專區`）。
 
+6. **A3 常駐雲端部署（Hugging Face Spaces）與 GitHub Pages 無縫直連＋內嵌頁籤**
+   - 部署完成：`https://huggingface.co/spaces/huiting45/tw-invest-assistant`（直連：`https://huiting45-tw-invest-assistant.hf.space`，ZeroGPU Free；`app.py` 新增模組層級 `@spaces.GPU(duration=60)`、自動偵測 `0.0.0.0`、自動讀取根目錄 `rag_index.zip` 與 `Groq`/`GROQ_API_KEY` 雙金鑰相容）。
+   - 實機驗收：瀏覽器實開 `https://huiting45-tw-invest-assistant.hf.space` HTTP 200、4 分頁全數正常顯示，實測 `02｜ETF 試算 Agent` 定期定額（10,000/月、10 年、6%）正確透過 `groq:openai/gpt-oss-20b`＋Python 白名單回傳 `1,638,793.47 元`，0 錯誤。
+   - 更新：`index.html`（預設 `GRADIO_LIVE_URL='https://huiting45-tw-invest-assistant.hf.space'`，上方 3 顆 A3 按鈕直接連往常駐雲端站，並新增第 2 主頁籤 `✨ 線上互動 A3（RAG × ETF）` 以延遲載入 `<iframe>` 直接在 GitHub Pages 內嵌入展示，同時保留「全螢幕另開」「Colab 備援」「離線示範保底」）、`README.md`、`PROGRESS.md`。
+
 ### 下一階段待辦（SPEC 全數完工後之收尾與客製調整）
 - 提醒使用者回頭調整 `app.py`（Gradio 文青雜誌風 4 分頁網頁）尚有待修改的細節。
 - GitHub Push 啟用 GitHub Pages、測試 Colab 公開連結與錄製 1 分鐘 YouTube 介紹影片。

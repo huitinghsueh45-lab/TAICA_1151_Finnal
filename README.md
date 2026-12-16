@@ -3,6 +3,11 @@
 生成式 AI 課程期末專案（興大科管博　薛慧婷　8113026207）。  
 本專案以 W5「台股盤後快訊」為基礎擴充，**前期作業的 repo（`tw-stock-report`）、網頁與 W7／W8 原 Colab 皆未改動**；所有 Colab 檔案皆採 `FINAL_` 開頭複本。
 
+### 線上展示入口（免安裝環境、零前端金鑰）
+- **主網頁（GitHub Pages，純前端＋內嵌互動頁籤＋離線保底）**：https://huitinghsueh45-lab.github.io/TAICA_1151_Finnal/
+- **互動版 A3（Hugging Face Spaces，Gradio 4 分頁常駐雲端站）**：https://huggingface.co/spaces/huiting45/tw-invest-assistant （直連：https://huiting45-tw-invest-assistant.hf.space）
+- **Colab 啟動備援筆記本**：`notebooks/FINAL_tw_invest_gradio.ipynb`
+
 ---
 
 ## 三大模組總覽
@@ -24,12 +29,14 @@
 
 ## A3 Gradio 整合架構說明
 
-依 `SPEC.md` 第 3 節 A3 規劃，本專案選擇 **「合併為單一個雙分頁 Gradio 應用」**，由根目錄 `app.py` 統一整合模組二與模組三：
+依 `SPEC.md` 第 3 節 A3 規劃，本專案選擇 **「合併為單一整合 Gradio 應用（文青雜誌風格 4 分頁）」**，由根目錄 `app.py` 統一整合模組二與模組三，並已常駐部署於 Hugging Face Spaces（ZeroGPU Free）：
 
-- **分頁一：`📄 法說會 RAG 查證（2026 Q3）`**（呼叫 `rag/qa.py`）
-- **分頁二：`🧮 ETF 試算 Agent（8 檔白名單）`**（呼叫 `agent/agent.py` 與 `agent/tools.py`）
+- **分頁 01：`法說會 RAG 查證`**（2026 Q3 四家公司 14 份 PDF，呼叫 `rag/qa.py`）
+- **分頁 02：`ETF 試算 Agent`**（20 檔白名單 ETF，呼叫 `agent/agent.py` 與 `agent/tools.py`）
+- **分頁 03：`技術與名詞`**（操作指引、財經名詞辭典、20 檔 ETF 含息歷史報酬參考表）
+- **分頁 04：`課程脈絡與助教專區`**（系統架構、Week3–8 課程整合脈絡與助教驗收特例）
 
-此設計只需維護一個公開 Gradio 連結（`*.gradio.live`），方便後續 I1 網頁按鈕串接與影片展示。
+此設計透過單一常駐網址（`https://huiting45-tw-invest-assistant.hf.space`）直接串接並內嵌至 GitHub Pages 主網頁 `index.html`，同時保留 Colab 啟動與離線示範雙重保底。
 
 ### 啟動方式一：Google Colab（產生公開連結，推薦展示用）
 

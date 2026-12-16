@@ -102,39 +102,48 @@ table.mini{min-width:420px;font-size:13px}.mini td+td,.mini th+th{text-align:rig
 .demo-det{margin-top:8px;background:#F3F0E8;border:1px solid var(--ln);border-radius:8px;padding:6px 10px;font-size:12.5px}
 .demo-det summary{cursor:pointer;font-weight:600;color:var(--ink)}
 .demo-det pre{margin:8px 0 2px;padding:10px;background:#fff;border:1px solid var(--ln);border-radius:6px;overflow-x:auto;font-size:12px;line-height:1.5;color:var(--ink)}
+.w.wide{max-width:1180px}
+.live-bar{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;background:var(--card);border:1px solid var(--ln);border-radius:12px;padding:9px 14px;margin-bottom:10px;font-size:12.5px;color:var(--sub)}
+.live-acts{display:flex;gap:6px;flex-wrap:wrap}
+.live-acts a,.live-acts button{padding:5px 11px;border-radius:8px;font-size:12.5px;font-weight:600;text-decoration:none;cursor:pointer;border:1px solid var(--ln);background:#EFECE3;color:var(--ink);font-family:inherit}
+.live-acts a.pri{background:var(--ac);border-color:var(--ac);color:#fff}
+.live-frame-wrap{background:var(--card);border:1px solid var(--ln);border-radius:16px;overflow:hidden;box-shadow:0 6px 22px rgba(31,30,27,.06)}
+#live-frame{display:block;width:100%;height:82vh;min-height:760px;border:0;background:var(--bg)}
 @media(max-width:620px){#rep table{min-width:0}#rep thead{display:none}#rep table,#rep tbody{display:block}
 #rep tbody tr{display:grid;grid-template-columns:26px 1fr auto;gap:3px 8px;padding:10px 2px;border-bottom:1px solid var(--ln)}
 #rep td{border:0;padding:0}#rep td:nth-child(2){font-size:15px}#rep td:nth-child(3){grid-column:2/4}#rep td:nth-child(4){grid-column:2}#rep td:nth-child(5){grid-column:3;text-align:right}
-#rep td[data-label]::before{content:attr(data-label) "　";color:var(--sub);font-size:11.5px}#rep td.st{grid-column:3;grid-row:1;text-align:right}}
+#rep td[data-label]::before{content:attr(data-label) "　";color:var(--sub);font-size:11.5px}#rep td.st{grid-column:3;grid-row:1;text-align:right}#live-frame{height:78vh;min-height:640px}}
 @media(min-width:900px){#pn{left:auto;top:0;width:430px;max-height:none;border-radius:0;transform:translateX(105%)}.mast h1{font-size:38px}}
 </style>
 </head>
 <body>
-<div class="w">
+<div class="w" id="page-wrap">
 <header class="mast">
 <div class="mast-top"><h1>台股投資研究助理</h1><div><span class="pill" id="dt">日期未提供</span><span class="pill" id="na">真實數據</span><span class="pill">純前端・無金鑰</span></div></div>
 <p>台灣 50 盤後預測速報 × 2026 Q3 法說會查證 × 20 檔 ETF 試算</p>
 </header>
 <section class="portal" aria-label="互動版 A3 入口">
-<div class="portal-hd"><h2>✨ 開啟互動版研究助理（法說會 RAG × ETF 試算 × 課程脈絡）</h2><span class="portal-tag" id="gstatus">Colab 啟動模式</span></div>
+<div class="portal-hd"><h2>✨ 互動版研究助理（法說會 RAG × ETF 試算 × 課程脈絡）</h2><span class="portal-tag" id="gstatus">已直連 Hugging Face 雲端站</span></div>
 <div class="pbtns">
-<a class="pbtn rag" id="btn-rag" href="https://colab.research.google.com/github/huitinghsueh45-lab/TAICA_1151_Finnal/blob/main/notebooks/FINAL_tw_invest_gradio.ipynb" target="_blank" rel="noopener noreferrer">📄 法說會 RAG 查證</a>
-<a class="pbtn etf" id="btn-etf" href="https://colab.research.google.com/github/huitinghsueh45-lab/TAICA_1151_Finnal/blob/main/notebooks/FINAL_tw_invest_gradio.ipynb" target="_blank" rel="noopener noreferrer">🧮 ETF 試算（20 檔）</a>
-<a class="pbtn course" id="btn-course" href="https://colab.research.google.com/github/huitinghsueh45-lab/TAICA_1151_Finnal/blob/main/notebooks/FINAL_tw_invest_gradio.ipynb" target="_blank" rel="noopener noreferrer">📚 課程脈絡與名詞手冊</a>
+<a class="pbtn rag" id="btn-rag" href="https://huiting45-tw-invest-assistant.hf.space" target="_blank" rel="noopener noreferrer">📄 法說會 RAG 查證</a>
+<a class="pbtn etf" id="btn-etf" href="https://huiting45-tw-invest-assistant.hf.space" target="_blank" rel="noopener noreferrer">🧮 ETF 試算（20 檔）</a>
+<a class="pbtn course" id="btn-course" href="https://huiting45-tw-invest-assistant.hf.space" target="_blank" rel="noopener noreferrer">📚 課程脈絡與名詞手冊</a>
 </div>
 <details class="gcfg">
-<summary>⚙ 已有 Gradio 即時網址？點此貼上直連（或直接開啟 Colab 筆記本）</summary>
+<summary>⚙ 切換其他 Gradio 網址或 Colab 備援入口</summary>
 <div class="gcfg-row">
-<input type="url" id="gurl-in" placeholder="貼上 https://xxxx.gradio.live 或 http://127.0.0.1:7860">
+<input type="url" id="gurl-in" placeholder="貼上其他 Gradio 網址（例如 https://xxxx.gradio.live）">
 <button type="button" class="pri" id="gurl-save">套用直連</button>
-<button type="button" id="gurl-reset">還原 Colab</button>
-<a id="btn-colab" href="https://colab.research.google.com/github/huitinghsueh45-lab/TAICA_1151_Finnal/blob/main/notebooks/FINAL_tw_invest_gradio.ipynb" target="_blank" rel="noopener noreferrer">🚀 開啟 Colab 筆記本</a>
+<button type="button" id="gurl-reset">還原預設 HF 站</button>
+<a id="btn-hf" href="https://huggingface.co/spaces/huiting45/tw-invest-assistant" target="_blank" rel="noopener noreferrer">🤗 HF Space 專頁</a>
+<a id="btn-colab" href="https://colab.research.google.com/github/huitinghsueh45-lab/TAICA_1151_Finnal/blob/main/notebooks/FINAL_tw_invest_gradio.ipynb" target="_blank" rel="noopener noreferrer">🚀 Colab 備援</a>
 </div>
 </details>
 </section>
 <nav class="nav-tabs" role="tablist" aria-label="主頁籤切換">
 <button class="ntab on" id="tab-main" role="tab" aria-selected="true" data-view="main">📊 盤後快訊（5 年預測）</button>
-<button class="ntab" id="tab-demo" role="tab" aria-selected="false" data-view="demo">🎬 離線示範（RAG ＋ ETF）</button>
+<button class="ntab" id="tab-live" role="tab" aria-selected="false" data-view="live">✨ 線上互動 A3（RAG × ETF）</button>
+<button class="ntab" id="tab-demo" role="tab" aria-selected="false" data-view="demo">🎬 離線示範（保底）</button>
 </nav>
 <div id="view-main">
 <section class="bar-card" aria-label="日期與門檻快選">
@@ -153,6 +162,19 @@ table.mini{min-width:420px;font-size:13px}.mini td+td,.mini th+th{text-align:rig
 </div>
 </details>
 </div>
+<section id="view-live" class="hidden" aria-label="內嵌線上互動版 A3（Hugging Face Spaces）">
+<div class="live-bar">
+<span>🌐 雲端互動站（含法說會 RAG、20 檔 ETF 試算、名詞與課程脈絡；閒置休眠喚醒約需 30 秒，或改看「離線示範」）</span>
+<div class="live-acts">
+<a class="pri" id="live-open" href="https://huiting45-tw-invest-assistant.hf.space" target="_blank" rel="noopener noreferrer">↗ 全螢幕新視窗開啟</a>
+<button type="button" id="live-reload">↻ 重新載入</button>
+<button type="button" id="live-back">← 回盤後快訊</button>
+</div>
+</div>
+<div class="live-frame-wrap">
+<iframe id="live-frame" title="台股投資研究助理互動版（A3）" allow="clipboard-read; clipboard-write"></iframe>
+</div>
+</section>
 <section id="view-demo" class="hidden" aria-label="預先算好的靜態示範結果">
 <div class="demo-banner" id="demo-notice">載入離線示範資料中…</div>
 <div class="demo-flt" role="group" aria-label="示範類型篩選">
@@ -301,10 +323,11 @@ $('#rep').addEventListener('change',e=>{if(e.target.classList.contains('dti')){D
 $('#pb').addEventListener('pointermove',hv);$('#pb').addEventListener('pointerdown',hv);
 $('#dc').addEventListener('click',e=>{const b=e.target.closest('button[data-j]');if(b){SELJ=+b.dataset.j;render()}});
 document.querySelectorAll('.qth').forEach(b=>b.addEventListener('click',()=>{$('#th').value=b.dataset.th;render()}));
-// I1＋A3：互動版 Gradio 連結設定（支援程式碼常數 GRADIO_LIVE_URL、網址參數 ?gradio=... 與頁面內即時貼上儲存；留空時自動導向 Colab 筆記本）
+// I1＋A3：互動版 Gradio 連結設定（預設直連永久 Hugging Face Spaces；亦支援 ?gradio=... 與頁面即時切換；Colab 筆記本作為備援）
 const COLAB_NOTEBOOK_URL='https://colab.research.google.com/github/huitinghsueh45-lab/TAICA_1151_Finnal/blob/main/notebooks/FINAL_tw_invest_gradio.ipynb';
-const GRADIO_LIVE_URL='';
+const GRADIO_LIVE_URL='https://huiting45-tw-invest-assistant.hf.space';
 const GURL_KEY='tw_invest_gradio_url';
+let LIVE_LOADED_URL='';
 function getLiveGradioUrl(){
 let qp='';try{qp=(new URLSearchParams(location.search).get('gradio')||'').trim()}catch(_){}
 if(/^https?:\/\//i.test(qp))return qp;
@@ -316,24 +339,36 @@ return /^https?:\/\//i.test(hard)?hard:'';
 function applyPortalLinks(){
 const live=getLiveGradioUrl();
 const target=live||COLAB_NOTEBOOK_URL;
-['#btn-rag','#btn-etf','#btn-course'].forEach(id=>{const el=$(id);if(el)el.href=target});
+['#btn-rag','#btn-etf','#btn-course','#live-open'].forEach(id=>{const el=$(id);if(el)el.href=target});
 const bColab=$('#btn-colab');if(bColab)bColab.href=COLAB_NOTEBOOK_URL;
-const st=$('#gstatus');if(st)st.textContent=live?'已直連 Gradio 互動站':'Colab 啟動模式';
+const st=$('#gstatus');
+if(st)st.textContent=live?(live===GRADIO_LIVE_URL?'已直連 Hugging Face 雲端站':'已套用自訂 Gradio 網址'):'Colab 啟動模式';
 const inp=$('#gurl-in');if(inp&&!inp.value&&live)inp.value=live;
+if(!$('#view-live').classList.contains('hidden'))ensureLiveFrame(false);
+}
+function ensureLiveFrame(force){
+const fr=$('#live-frame');if(!fr)return;
+const url=getLiveGradioUrl()||GRADIO_LIVE_URL;
+if(force||LIVE_LOADED_URL!==url){fr.src=url;LIVE_LOADED_URL=url}
 }
 applyPortalLinks();
-const bSave=$('#gurl-save'),bReset=$('#gurl-reset');
+const bSave=$('#gurl-save'),bReset=$('#gurl-reset'),bReload=$('#live-reload'),bLiveBack=$('#live-back');
 if(bSave)bSave.addEventListener('click',()=>{const v=($('#gurl-in').value||'').trim();if(!/^https?:\/\//i.test(v)){alert('請輸入 http:// 或 https:// 開頭的 Gradio 網址（例如 https://xxxx.gradio.live）');return}try{localStorage.setItem(GURL_KEY,v)}catch(_){}applyPortalLinks()});
 if(bReset)bReset.addEventListener('click',()=>{try{localStorage.removeItem(GURL_KEY)}catch(_){}const inp=$('#gurl-in');if(inp)inp.value='';applyPortalLinks()});
+if(bReload)bReload.addEventListener('click',()=>ensureLiveFrame(true));
+if(bLiveBack)bLiveBack.addEventListener('click',()=>{switchView('main');window.scrollTo({top:0,behavior:'smooth'})});
 // I2：靜態保底示範頁籤（讀取 static_demo/demo_results.json，並內嵌離線快照確保 file:// 與 Colab 斷線時皆正常顯示）
 let SD=null,DEMO_SRC='內嵌離線快照（備援）',DEMO_FLT='all';
 try{const sdEl=document.getElementById('sd');if(sdEl)SD=JSON.parse(sdEl.textContent)}catch(_){}
 const esc=s=>String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 function switchView(v){
-const isDemo=v==='demo';
-$('#view-main').classList.toggle('hidden',isDemo);
+const isMain=v==='main',isLive=v==='live',isDemo=v==='demo';
+$('#view-main').classList.toggle('hidden',!isMain);
+$('#view-live').classList.toggle('hidden',!isLive);
 $('#view-demo').classList.toggle('hidden',!isDemo);
+const pw=$('#page-wrap');if(pw)pw.classList.toggle('wide',isLive);
 document.querySelectorAll('.ntab').forEach(b=>{const on=b.dataset.view===v;b.classList.toggle('on',on);b.setAttribute('aria-selected',on?'true':'false')});
+if(isLive)ensureLiveFrame(false);
 if(isDemo)renderDemo();
 }
 function renderDemo(){
